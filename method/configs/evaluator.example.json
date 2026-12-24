@@ -1,0 +1,4 @@
+{
+  "xdev_dir": "/path/to/l3-eval/feats",
+  "robustness_manifest": "/path/to/robustness/manifest.parquet"
+}

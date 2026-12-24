@@ -1,0 +1,18 @@
+{
+  "rows": 20000,
+  "seed": 0,
+  "views": [
+    "raw",
+    "dct_log",
+    "highpass",
+    "median_res",
+    "npr",
+    "resize224",
+    "scale_half",
+    "vae_rec"
+  ],
+  "original_train": 39036,
+  "dev_rows": 4686,
+  "eligible_unique": 34586,
+  "content_identity_source": "upstream training manifests; no independent full image rehash"
+}

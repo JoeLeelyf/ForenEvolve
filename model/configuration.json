@@ -1,0 +1,12 @@
+{
+  "framework": "pytorch",
+  "task": "image-classification",
+  "model": {
+    "type": "dinov3-vith16plus-lora",
+    "base_model": "facebook/dinov3-vith16plus-pretrain-lvd1689m"
+  },
+  "pipeline": {
+    "type": "forenevolve-aigi-detection",
+    "entry": "inference.py"
+  }
+}

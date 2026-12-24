@@ -1,0 +1,205 @@
+{
+  "checkpoint": "cand_i3035_s1_0 (ForenEvolve main experiment)",
+  "paper_12_benchmarks": [
+    "AIGI-Now",
+    "Chameleon",
+    "SynthWildX",
+    "AIGIBench",
+    "GenImage",
+    "Synthbuster",
+    "AIGCDetectionBenchmark",
+    "WildRF",
+    "CommunityForensics",
+    "DRCT-2M",
+    "RealChain",
+    "DailyBench-Fake"
+  ],
+  "validation_extras": [
+    "DDA-COCO",
+    "EvalGEN",
+    "ForenSynths"
+  ],
+  "search_visibility": {
+    "L0": "scores shown to the search agent (development face)",
+    "L1": "only aggregate feedback entered the search (development face)",
+    "L2": "never entered the search (clean test)"
+  },
+  "inference_protocol": {
+    "decode": "RGB, no EXIF rotation",
+    "short_side": "if short side < 448, bicubic upscale to 448; otherwise native",
+    "views": [
+      "raw",
+      "scale_half",
+      "resize224"
+    ],
+    "view_definition": {
+      "raw": "224x224 centre crop of the (possibly 448-upscaled) image",
+      "scale_half": "whole image downscaled 2x bicubic, then 224x224 centre crop",
+      "resize224": "short side resized to 224 bicubic, then 224x224 centre crop"
+    },
+    "normalisation": "ImageNet mean/std",
+    "backbone": "DINOv3-ViT-H+/16 (official) + LoRA r=8, alpha=16 on q/k/v/o of all 32 blocks",
+    "readout": "L2-normalise each view feature, average the three, L2-normalise, w.x + b",
+    "threshold": -0.6158207356929779,
+    "threshold_protocol": "fitted once on the training set and frozen; not tuned on test data",
+    "metrics": [
+      "AUROC",
+      "bACC at the frozen threshold",
+      "accuracy",
+      "recall@FPR=0.1% (where reported)"
+    ],
+    "format_only_null": "reported alongside; GenImage/GenImagePP container-only AUC = 1.0000"
+  },
+  "benchmarks": {
+    "AIGI-Now": {
+      "level": "L0",
+      "n": 36000,
+      "coverage": 1.0,
+      "auroc": 0.9813,
+      "bacc": 0.9473,
+      "acc": 0.9473,
+      "threshold": -0.6158,
+      "status": "measured"
+    },
+    "Chameleon": {
+      "level": "L0",
+      "n": 26033,
+      "coverage": 1.0,
+      "auroc": 0.99,
+      "bacc": 0.9487,
+      "acc": 0.9528,
+      "threshold": -0.6158,
+      "status": "measured"
+    },
+    "SynthWildX": {
+      "level": "L0",
+      "n": 1782,
+      "coverage": 1.0,
+      "auroc": 0.991,
+      "bacc": 0.9437,
+      "acc": 0.963,
+      "threshold": -0.6158,
+      "status": "measured"
+    },
+    "AIGIBench": {
+      "level": "L0",
+      "n": 212802,
+      "coverage": 1.0,
+      "auroc": 0.9581,
+      "bacc": 0.8821,
+      "acc": 0.8821,
+      "threshold": -0.6158,
+      "status": "measured"
+    },
+    "GenImage": {
+      "level": "L1",
+      "n": 100000,
+      "coverage": 1.0,
+      "auroc": 0.9922,
+      "bacc": 0.9757,
+      "acc": 0.9757,
+      "threshold": -0.6158,
+      "status": "measured"
+    },
+    "Synthbuster": {
+      "level": "L1",
+      "n": 10000,
+      "coverage": 1.0,
+      "auroc": 1.0,
+      "bacc": 0.9972,
+      "acc": 0.9957,
+      "threshold": -0.6158,
+      "status": "measured"
+    },
+    "AIGCDetectionBenchmark": {
+      "level": "L1",
+      "n": 152597,
+      "coverage": 1.0,
+      "auroc": 0.9905,
+      "bacc": 0.9642,
+      "acc": 0.9642,
+      "threshold": -0.6158,
+      "status": "measured"
+    },
+    "WildRF": {
+      "level": "L1",
+      "n": 2503,
+      "coverage": 1.0,
+      "auroc": 0.999,
+      "bacc": 0.984,
+      "acc": 0.984,
+      "threshold": -0.6158,
+      "status": "measured"
+    },
+    "CommunityForensics": {
+      "level": "L2",
+      "n": 51636,
+      "coverage": 1.0,
+      "auroc": 0.9941,
+      "bacc": 0.9709,
+      "acc": 0.971,
+      "threshold": -0.6158,
+      "status": "measured"
+    },
+    "DRCT-2M": {
+      "level": "L2",
+      "n": 57000,
+      "coverage": 1.0,
+      "auroc": 0.9994,
+      "bacc": 0.9926,
+      "acc": 0.9922,
+      "threshold": -0.6158,
+      "status": "measured"
+    },
+    "RealChain": {
+      "level": "L2",
+      "n": 13999,
+      "coverage": 0.9999,
+      "auroc": 0.9377,
+      "bacc": 0.8491,
+      "acc": 0.8491,
+      "threshold": -0.6158,
+      "status": "measured"
+    },
+    "DailyBench-Fake": {
+      "level": "L2",
+      "n": 184588,
+      "coverage": 1.0,
+      "auroc": 0.9453,
+      "bacc": 0.8652,
+      "acc": 0.8652,
+      "threshold": -0.6158,
+      "status": "measured"
+    },
+    "DDA-COCO": {
+      "level": "L2",
+      "n": 34969,
+      "coverage": 1.0,
+      "auroc": 0.8459,
+      "bacc": 0.6963,
+      "acc": 0.4845,
+      "threshold": -0.6158,
+      "status": "measured"
+    },
+    "EvalGEN": {
+      "level": "dev",
+      "n": 60298,
+      "coverage": 1.0,
+      "auroc": 1.0,
+      "bacc": 0.9963,
+      "acc": 0.9991,
+      "threshold": -0.6158,
+      "status": "measured"
+    },
+    "ForenSynths": {
+      "level": "dev",
+      "n": 90329,
+      "coverage": 1.0,
+      "auroc": 0.9875,
+      "bacc": 0.9479,
+      "acc": 0.9479,
+      "threshold": -0.6158,
+      "status": "measured"
+    }
+  }
+}

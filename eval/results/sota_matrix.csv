@@ -1,0 +1,271 @@
+checkpoint,benchmark,level,status,n,coverage,auroc,bacc,acc,candidate,threshold,refit_reproduced,source_arm
+baseline:clip_l14,AIGI-Now,L0,measured,36000,1.0,0.7724,0.6639,0.6639,baseline_main_reference,-0.1317,False,BL_clip_l14
+baseline:clip_l14,Chameleon,L0,measured,26033,1.0,0.6498,0.5662,0.5286,baseline_main_reference,-0.1317,False,BL_clip_l14
+baseline:clip_l14,SynthWildX,L0,measured,1782,1.0,0.8438,0.7466,0.7643,baseline_main_reference,-0.1317,False,BL_clip_l14
+baseline:clip_l14,AIGIBench,L0,measured,212802,1.0,0.7778,0.6995,0.6994,baseline_main_reference,-0.1317,False,BL_clip_l14
+baseline:clip_l14,GenImage,L1,measured,100000,1.0,0.6948,0.6419,0.6419,baseline_main_reference,-0.1317,False,L1_blclip
+baseline:clip_l14,Synthbuster,L1,measured,10000,1.0,0.973,0.8024,0.6451,baseline_main_reference,-0.1317,False,L1_blclip
+baseline:clip_l14,AIGCDetectionBenchmark,L1,measured,152597,1.0,0.6769,0.6262,0.6262,baseline_main_reference,-0.1317,False,L1_blclip
+baseline:clip_l14,WildRF,L1,measured,2503,1.0,0.8959,0.8106,0.8106,baseline_main_reference,-0.1317,False,L1_blclip
+baseline:clip_l14,CommunityForensics,L2,measured,51636,1.0,0.7756,0.7117,0.7119,baseline_main_reference,-0.1317,False,BL_clip_l14
+baseline:clip_l14,DRCT-2M,L2,measured,57000,1.0,0.8369,0.7426,0.8008,baseline_main_reference,-0.1317,False,BL_clip_l14
+baseline:clip_l14,RealChain,L2,measured,13999,0.9999,0.7925,0.6654,0.6654,baseline_main_reference,-0.1317,False,BL_clip_l14
+baseline:clip_l14,DailyBench-Fake,L2,measured,184588,1.0,0.6949,0.5903,0.5903,baseline_main_reference,-0.1317,False,BL_clip_l14
+baseline:clip_l14,DDA-COCO,L2,pending,,,,,,,,,
+baseline:clip_l14,EvalGEN,dev,pending,,,,,,,,,
+baseline:clip_l14,ForenSynths,dev,pending,,,,,,,,,
+baseline:dinov2_l14,AIGI-Now,L0,measured,36000,1.0,0.6984,0.6159,0.6159,baseline_main_reference,0.0461,False,BL_dinov2_l14
+baseline:dinov2_l14,Chameleon,L0,measured,26033,1.0,0.6921,0.6102,0.5835,baseline_main_reference,0.0461,False,BL_dinov2_l14
+baseline:dinov2_l14,SynthWildX,L0,measured,1782,1.0,0.8526,0.7693,0.8025,baseline_main_reference,0.0461,False,BL_dinov2_l14
+baseline:dinov2_l14,AIGIBench,L0,measured,212802,1.0,0.8045,0.7216,0.7216,baseline_main_reference,0.0461,False,BL_dinov2_l14
+baseline:dinov2_l14,GenImage,L1,measured,100000,1.0,0.5949,0.5574,0.5574,baseline_main_reference,0.0461,False,L1_blv2l14
+baseline:dinov2_l14,Synthbuster,L1,measured,10000,1.0,0.9169,0.8113,0.7124,baseline_main_reference,0.0461,False,L1_blv2l14
+baseline:dinov2_l14,AIGCDetectionBenchmark,L1,measured,152597,1.0,0.604,0.5622,0.5622,baseline_main_reference,0.0461,False,L1_blv2l14
+baseline:dinov2_l14,WildRF,L1,measured,2503,1.0,0.8929,0.8142,0.8142,baseline_main_reference,0.0461,False,L1_blv2l14
+baseline:dinov2_l14,CommunityForensics,L2,measured,51636,1.0,0.7188,0.6236,0.6231,baseline_main_reference,0.0461,False,BL_dinov2_l14
+baseline:dinov2_l14,DRCT-2M,L2,measured,57000,1.0,0.6197,0.5653,0.7413,baseline_main_reference,0.0461,False,BL_dinov2_l14
+baseline:dinov2_l14,RealChain,L2,measured,13999,0.9999,0.7604,0.6955,0.6955,baseline_main_reference,0.0461,False,BL_dinov2_l14
+baseline:dinov2_l14,DailyBench-Fake,L2,measured,184588,1.0,0.6054,0.5544,0.5544,baseline_main_reference,0.0461,False,BL_dinov2_l14
+baseline:dinov2_l14,DDA-COCO,L2,pending,,,,,,,,,
+baseline:dinov2_l14,EvalGEN,dev,pending,,,,,,,,,
+baseline:dinov2_l14,ForenSynths,dev,pending,,,,,,,,,
+baseline:dinov3_h16,AIGI-Now,L0,measured,36000,1.0,0.8846,0.7751,0.7751,baseline_main_reference,-0.1439,False,BL_dinov3_h16
+baseline:dinov3_h16,Chameleon,L0,measured,26033,1.0,0.9247,0.8282,0.82,baseline_main_reference,-0.1439,False,BL_dinov3_h16
+baseline:dinov3_h16,SynthWildX,L0,measured,1782,1.0,0.9554,0.8778,0.9029,baseline_main_reference,-0.1439,False,BL_dinov3_h16
+baseline:dinov3_h16,AIGIBench,L0,measured,212802,1.0,0.9048,0.8057,0.8057,baseline_main_reference,-0.1439,False,BL_dinov3_h16
+baseline:dinov3_h16,GenImage,L1,measured,100000,1.0,0.9433,0.8833,0.8833,baseline_main_reference,-0.1439,False,L1_blh16
+baseline:dinov3_h16,Synthbuster,L1,measured,10000,1.0,0.9935,0.9778,0.9656,baseline_main_reference,-0.1439,False,L1_blh16
+baseline:dinov3_h16,AIGCDetectionBenchmark,L1,measured,152597,1.0,0.925,0.8418,0.8418,baseline_main_reference,-0.1439,False,L1_blh16
+baseline:dinov3_h16,WildRF,L1,measured,2503,1.0,0.9812,0.9285,0.9285,baseline_main_reference,-0.1439,False,L1_blh16
+baseline:dinov3_h16,CommunityForensics,L2,measured,51636,1.0,0.9037,0.8276,0.8275,baseline_main_reference,-0.1439,False,BL_dinov3_h16
+baseline:dinov3_h16,DRCT-2M,L2,measured,57000,1.0,0.9681,0.8928,0.9295,baseline_main_reference,-0.1439,False,BL_dinov3_h16
+baseline:dinov3_h16,RealChain,L2,measured,13999,0.9999,0.8419,0.7644,0.7644,baseline_main_reference,-0.1439,False,BL_dinov3_h16
+baseline:dinov3_h16,DailyBench-Fake,L2,measured,184588,1.0,0.8149,0.7067,0.7067,baseline_main_reference,-0.1439,False,BL_dinov3_h16
+baseline:dinov3_h16,DDA-COCO,L2,pending,,,,,,,,,
+baseline:dinov3_h16,EvalGEN,dev,pending,,,,,,,,,
+baseline:dinov3_h16,ForenSynths,dev,pending,,,,,,,,,
+baseline:dinov3_l16,AIGI-Now,L0,measured,36000,1.0,0.8562,0.7573,0.7573,baseline_main_reference,0.0218,False,BL_dinov3_l16
+baseline:dinov3_l16,Chameleon,L0,measured,26033,1.0,0.8943,0.7937,0.7834,baseline_main_reference,0.0218,False,BL_dinov3_l16
+baseline:dinov3_l16,SynthWildX,L0,measured,1782,1.0,0.9506,0.8763,0.8861,baseline_main_reference,0.0218,False,BL_dinov3_l16
+baseline:dinov3_l16,AIGIBench,L0,measured,212802,1.0,0.8895,0.8023,0.8023,baseline_main_reference,0.0218,False,BL_dinov3_l16
+baseline:dinov3_l16,GenImage,L1,measured,100000,1.0,0.8493,0.7771,0.7771,baseline_main_reference,0.0218,False,L1_bll16
+baseline:dinov3_l16,Synthbuster,L1,measured,10000,1.0,0.9836,0.9385,0.8901,baseline_main_reference,0.0218,False,L1_bll16
+baseline:dinov3_l16,AIGCDetectionBenchmark,L1,measured,152597,1.0,0.8254,0.7462,0.7462,baseline_main_reference,0.0218,False,L1_bll16
+baseline:dinov3_l16,WildRF,L1,measured,2503,1.0,0.9659,0.9069,0.9069,baseline_main_reference,0.0218,False,L1_bll16
+baseline:dinov3_l16,CommunityForensics,L2,measured,51636,1.0,0.8397,0.7546,0.7546,baseline_main_reference,0.0218,False,BL_dinov3_l16
+baseline:dinov3_l16,DRCT-2M,L2,measured,57000,1.0,0.917,0.8295,0.8484,baseline_main_reference,0.0218,False,BL_dinov3_l16
+baseline:dinov3_l16,RealChain,L2,measured,13999,0.9999,0.826,0.7478,0.7478,baseline_main_reference,0.0218,False,BL_dinov3_l16
+baseline:dinov3_l16,DailyBench-Fake,L2,measured,184588,1.0,0.7693,0.661,0.661,baseline_main_reference,0.0218,False,BL_dinov3_l16
+baseline:dinov3_l16,DDA-COCO,L2,pending,,,,,,,,,
+baseline:dinov3_l16,EvalGEN,dev,pending,,,,,,,,,
+baseline:dinov3_l16,ForenSynths,dev,pending,,,,,,,,,
+baseline:rn50,AIGI-Now,L0,measured,36000,1.0,0.5979,0.5386,0.5386,baseline_main_reference,0.1724,False,BL_rn50
+baseline:rn50,Chameleon,L0,measured,26033,1.0,0.7031,0.6239,0.6063,baseline_main_reference,0.1724,False,BL_rn50
+baseline:rn50,SynthWildX,L0,measured,1782,1.0,0.8242,0.7344,0.7688,baseline_main_reference,0.1724,False,BL_rn50
+baseline:rn50,AIGIBench,L0,measured,212802,1.0,0.6916,0.6223,0.6222,baseline_main_reference,0.1724,False,BL_rn50
+baseline:rn50,GenImage,L1,measured,100000,1.0,0.5568,0.5296,0.5296,baseline_main_reference,0.1724,False,L1_blrn50
+baseline:rn50,Synthbuster,L1,measured,10000,1.0,0.8481,0.7514,0.6293,baseline_main_reference,0.1724,False,L1_blrn50
+baseline:rn50,AIGCDetectionBenchmark,L1,measured,152597,1.0,0.5528,0.5328,0.5328,baseline_main_reference,0.1724,False,L1_blrn50
+baseline:rn50,WildRF,L1,measured,2503,1.0,0.822,0.7399,0.7399,baseline_main_reference,0.1724,False,L1_blrn50
+baseline:rn50,CommunityForensics,L2,measured,51636,1.0,0.6617,0.5852,0.5848,baseline_main_reference,0.1724,False,BL_rn50
+baseline:rn50,DRCT-2M,L2,measured,57000,1.0,0.5159,0.495,0.656,baseline_main_reference,0.1724,False,BL_rn50
+baseline:rn50,RealChain,L2,measured,13999,0.9999,0.7364,0.6716,0.6715,baseline_main_reference,0.1724,False,BL_rn50
+baseline:rn50,DailyBench-Fake,L2,measured,184588,1.0,0.6314,0.5831,0.5831,baseline_main_reference,0.1724,False,BL_rn50
+baseline:rn50,DDA-COCO,L2,pending,,,,,,,,,
+baseline:rn50,EvalGEN,dev,pending,,,,,,,,,
+baseline:rn50,ForenSynths,dev,pending,,,,,,,,,
+bce,AIGI-Now,L0,measured,36000,1.0,0.9518,0.8728,0.8728,control_bce_lora,-0.4857,False,ABL_bce
+bce,Chameleon,L0,measured,26033,1.0,0.9508,0.8474,0.8661,control_bce_lora,-0.4857,False,ABL_bce
+bce,SynthWildX,L0,measured,1782,1.0,0.9714,0.9019,0.9153,control_bce_lora,-0.4857,False,ABL_bce
+bce,AIGIBench,L0,measured,212802,1.0,0.9406,0.8643,0.8644,control_bce_lora,-0.4857,False,ABL_bce
+bce,GenImage,L1,measured,100000,1.0,0.9799,0.9592,0.9592,control_bce_lora,-0.4857,False,L1_bce
+bce,Synthbuster,L1,measured,10000,1.0,0.9989,0.9882,0.9819,control_bce_lora,-0.4857,False,L1_bce
+bce,AIGCDetectionBenchmark,L1,measured,152597,1.0,0.9796,0.9416,0.9416,control_bce_lora,-0.4857,False,L1_bce
+bce,WildRF,L1,measured,2503,1.0,0.9875,0.9505,0.9505,control_bce_lora,-0.4857,False,L1_bce
+bce,CommunityForensics,L2,measured,51636,1.0,0.9897,0.9521,0.9522,control_bce_lora,-0.4857,False,ABL_bce
+bce,DRCT-2M,L2,measured,57000,1.0,0.9951,0.9878,0.9785,control_bce_lora,-0.4857,False,ABL_bce
+bce,RealChain,L2,measured,13999,0.9999,0.8681,0.7883,0.7883,control_bce_lora,-0.4857,False,ABL_bce
+bce,DailyBench-Fake,L2,measured,184588,1.0,0.8794,0.7695,0.7695,control_bce_lora,-0.4857,False,ABL_bce
+bce,DDA-COCO,L2,pending,,,,,,,,,
+bce,EvalGEN,dev,pending,,,,,,,,,
+bce,ForenSynths,dev,pending,,,,,,,,,
+clip,AIGI-Now,L0,measured,36000,1.0,0.9195,0.8584,0.8584,cand_i3040_s0_0,-0.2187,False,ABL_clip
+clip,Chameleon,L0,measured,26033,1.0,0.8738,0.7507,0.779,cand_i3040_s0_0,-0.2187,False,ABL_clip
+clip,SynthWildX,L0,measured,1782,1.0,0.914,0.8251,0.8277,cand_i3040_s0_0,-0.2187,False,ABL_clip
+clip,AIGIBench,L0,measured,212802,1.0,0.9386,0.8684,0.8684,cand_i3040_s0_0,-0.2187,False,ABL_clip
+clip,GenImage,L1,measured,100000,1.0,0.9184,0.8025,0.8025,cand_i3040_s0_0,-0.2187,False,L1_clip
+clip,Synthbuster,L1,measured,10000,1.0,0.9875,0.8968,0.8175,cand_i3040_s0_0,-0.2187,False,L1_clip
+clip,AIGCDetectionBenchmark,L1,measured,152597,1.0,0.8759,0.77,0.77,cand_i3040_s0_0,-0.2187,False,L1_clip
+clip,WildRF,L1,measured,2503,1.0,0.9538,0.8798,0.8797,cand_i3040_s0_0,-0.2187,False,L1_clip
+clip,CommunityForensics,L2,measured,51636,1.0,0.9378,0.8493,0.8496,cand_i3040_s0_0,-0.2187,False,ABL_clip
+clip,DRCT-2M,L2,measured,57000,1.0,0.9422,0.8843,0.8246,cand_i3040_s0_0,-0.2187,False,ABL_clip
+clip,RealChain,L2,measured,13999,0.9999,0.8722,0.7983,0.7983,cand_i3040_s0_0,-0.2187,False,ABL_clip
+clip,DailyBench-Fake,L2,measured,184588,1.0,0.7026,0.5495,0.5495,cand_i3040_s0_0,-0.2187,False,ABL_clip
+clip,DDA-COCO,L2,pending,,,,,,,,,
+clip,EvalGEN,dev,pending,,,,,,,,,
+clip,ForenSynths,dev,pending,,,,,,,,,
+i3028 (F: 3 views),AIGI-Now,L0,measured,36000,1.0,0.9838,0.9482,0.9482,cand_i3028_s1_0,-0.6943,False,F
+i3028 (F: 3 views),Chameleon,L0,measured,26033,1.0,0.989,0.9482,0.9522,cand_i3028_s1_0,-0.6943,False,F
+i3028 (F: 3 views),SynthWildX,L0,measured,1782,1.0,0.9913,0.9445,0.963,cand_i3028_s1_0,-0.6943,False,F
+i3028 (F: 3 views),AIGIBench,L0,measured,212802,1.0,0.9627,0.8916,0.8916,cand_i3028_s1_0,-0.6943,False,F
+i3028 (F: 3 views),GenImage,L1,measured,100000,1.0,0.9921,0.9793,0.9793,cand_i3028_s1_0,-0.6943,False,F
+i3028 (F: 3 views),Synthbuster,L1,measured,10000,1.0,1.0,0.9977,0.9967,cand_i3028_s1_0,-0.6943,False,F
+i3028 (F: 3 views),AIGCDetectionBenchmark,L1,measured,152597,1.0,0.9914,0.9698,0.9698,cand_i3028_s1_0,-0.6943,False,F
+i3028 (F: 3 views),WildRF,L1,measured,2503,1.0,0.9993,0.9844,0.9844,cand_i3028_s1_0,-0.6943,False,F
+i3028 (F: 3 views),CommunityForensics,L2,pending,,,,,,,,,
+i3028 (F: 3 views),DRCT-2M,L2,pending,,,,,,,,,
+i3028 (F: 3 views),RealChain,L2,pending,,,,,,,,,
+i3028 (F: 3 views),DailyBench-Fake,L2,pending,,,,,,,,,
+i3028 (F: 3 views),DDA-COCO,L2,measured,34969,1.0,0.8301,0.6756,0.4466,cand_i3028_s1_0,-0.6943,False,F
+i3028 (F: 3 views),EvalGEN,dev,measured,60298,1.0,1.0,0.998,0.9995,cand_i3028_s1_0,-0.6943,False,F
+i3028 (F: 3 views),ForenSynths,dev,measured,90329,1.0,0.9872,0.94,0.94,cand_i3028_s1_0,-0.6943,False,F
+i3028 (T: 2 views),AIGI-Now,L0,measured,35894,0.9971,0.9765,0.9273,0.9273,cand_i3028_s1_0,-0.6943,False,T
+i3028 (T: 2 views),Chameleon,L0,measured,25993,0.9985,0.9878,0.9429,0.9483,cand_i3028_s1_0,-0.6943,False,T
+i3028 (T: 2 views),SynthWildX,L0,measured,1782,1.0,0.9855,0.9199,0.945,cand_i3028_s1_0,-0.6943,False,T
+i3028 (T: 2 views),AIGIBench,L0,measured,212797,1.0,0.9532,0.8816,0.8816,cand_i3028_s1_0,-0.6943,False,T
+i3028 (T: 2 views),GenImage,L1,measured,93097,0.931,0.9887,0.9746,0.9758,cand_i3028_s1_0,-0.6943,False,T
+i3028 (T: 2 views),Synthbuster,L1,measured,10000,1.0,0.9999,0.9951,0.9927,cand_i3028_s1_0,-0.6943,False,T
+i3028 (T: 2 views),AIGCDetectionBenchmark,L1,measured,151796,0.9947,0.9899,0.9704,0.9703,cand_i3028_s1_0,-0.6943,False,T
+i3028 (T: 2 views),WildRF,L1,measured,2500,0.9988,0.998,0.976,0.976,cand_i3028_s1_0,-0.6943,False,T
+i3028 (T: 2 views),CommunityForensics,L2,pending,,,,,,,,,
+i3028 (T: 2 views),DRCT-2M,L2,pending,,,,,,,,,
+i3028 (T: 2 views),RealChain,L2,pending,,,,,,,,,
+i3028 (T: 2 views),DailyBench-Fake,L2,pending,,,,,,,,,
+i3028 (T: 2 views),DDA-COCO,L2,measured,34843,0.9964,0.8474,0.7112,0.5066,cand_i3028_s1_0,-0.6943,False,T
+i3028 (T: 2 views),EvalGEN,dev,measured,60280,0.9997,1.0,0.9987,0.9994,cand_i3028_s1_0,-0.6943,False,T
+i3028 (T: 2 views),ForenSynths,dev,measured,90329,1.0,0.9868,0.9169,0.9169,cand_i3028_s1_0,-0.6943,False,T
+i3035,AIGI-Now,L0,measured,36000,1.0,0.9813,0.9473,0.9473,cand_i3035_s1_0,-0.6158,False,F35
+i3035,Chameleon,L0,measured,26033,1.0,0.99,0.9487,0.9528,cand_i3035_s1_0,-0.6158,False,F35
+i3035,SynthWildX,L0,measured,1782,1.0,0.991,0.9437,0.963,cand_i3035_s1_0,-0.6158,False,F35
+i3035,AIGIBench,L0,measured,212802,1.0,0.9581,0.8821,0.8821,cand_i3035_s1_0,-0.6158,False,F35
+i3035,GenImage,L1,measured,100000,1.0,0.9922,0.9757,0.9757,cand_i3035_s1_0,-0.6158,False,F35
+i3035,Synthbuster,L1,measured,10000,1.0,1.0,0.9972,0.9957,cand_i3035_s1_0,-0.6158,False,F35
+i3035,AIGCDetectionBenchmark,L1,measured,152597,1.0,0.9905,0.9642,0.9642,cand_i3035_s1_0,-0.6158,False,F35
+i3035,WildRF,L1,measured,2503,1.0,0.999,0.984,0.984,cand_i3035_s1_0,-0.6158,False,F35
+i3035,CommunityForensics,L2,measured,51636,1.0,0.9941,0.9709,0.971,cand_i3035_s1_0,-0.6158,False,CF35
+i3035,DRCT-2M,L2,measured,57000,1.0,0.9994,0.9926,0.9922,cand_i3035_s1_0,-0.6158,False,NEW3
+i3035,RealChain,L2,measured,13999,0.9999,0.9377,0.8491,0.8491,cand_i3035_s1_0,-0.6158,False,NEW3
+i3035,DailyBench-Fake,L2,measured,184588,1.0,0.9453,0.8652,0.8652,cand_i3035_s1_0,-0.6158,False,NEW3
+i3035,DDA-COCO,L2,measured,34969,1.0,0.8459,0.6963,0.4845,cand_i3035_s1_0,-0.6158,False,F35
+i3035,EvalGEN,dev,measured,60298,1.0,1.0,0.9963,0.9991,cand_i3035_s1_0,-0.6158,False,F35
+i3035,ForenSynths,dev,measured,90329,1.0,0.9875,0.9479,0.9479,cand_i3035_s1_0,-0.6158,False,F35
+l16,AIGI-Now,L0,measured,36000,1.0,0.9732,0.9335,0.9335,cand_i3007_s1_0,-0.1885,True,ABL_l16
+l16,Chameleon,L0,measured,26033,1.0,0.9578,0.8942,0.9,cand_i3007_s1_0,-0.1885,True,ABL_l16
+l16,SynthWildX,L0,measured,1782,1.0,0.9726,0.9018,0.9248,cand_i3007_s1_0,-0.1885,True,ABL_l16
+l16,AIGIBench,L0,measured,212802,1.0,0.9494,0.8653,0.8653,cand_i3007_s1_0,-0.1885,True,ABL_l16
+l16,GenImage,L1,measured,100000,1.0,0.9565,0.9202,0.9202,cand_i3007_s1_0,-0.1885,True,L1_l16
+l16,Synthbuster,L1,measured,10000,1.0,0.9985,0.9867,0.9761,cand_i3007_s1_0,-0.1885,True,L1_l16
+l16,AIGCDetectionBenchmark,L1,measured,152597,1.0,0.9555,0.9123,0.9123,cand_i3007_s1_0,-0.1885,True,L1_l16
+l16,WildRF,L1,measured,2503,1.0,0.9939,0.96,0.96,cand_i3007_s1_0,-0.1885,True,L1_l16
+l16,CommunityForensics,L2,measured,51636,1.0,0.9836,0.9435,0.9437,cand_i3007_s1_0,-0.1885,True,ABL_l16
+l16,DRCT-2M,L2,measured,57000,1.0,0.9916,0.9682,0.9574,cand_i3007_s1_0,-0.1885,True,ABL_l16
+l16,RealChain,L2,measured,13999,0.9999,0.8926,0.8024,0.8024,cand_i3007_s1_0,-0.1885,True,ABL_l16
+l16,DailyBench-Fake,L2,measured,184588,1.0,0.8769,0.7454,0.7454,cand_i3007_s1_0,-0.1885,True,ABL_l16
+l16,DDA-COCO,L2,pending,,,,,,,,,
+l16,EvalGEN,dev,pending,,,,,,,,,
+l16,ForenSynths,dev,pending,,,,,,,,,
+rn50,AIGI-Now,L0,measured,36000,1.0,0.8393,0.7551,0.7551,cand_i3011_s2_0,-0.0413,True,ABL_rn50
+rn50,Chameleon,L0,measured,26033,1.0,0.934,0.8461,0.8609,cand_i3011_s2_0,-0.0413,True,ABL_rn50
+rn50,SynthWildX,L0,measured,1782,1.0,0.8732,0.7671,0.8002,cand_i3011_s2_0,-0.0413,True,ABL_rn50
+rn50,AIGIBench,L0,measured,212802,1.0,0.7854,0.6724,0.6722,cand_i3011_s2_0,-0.0413,True,ABL_rn50
+rn50,GenImage,L1,measured,100000,1.0,0.8292,0.7607,0.7607,cand_i3011_s2_0,-0.0413,True,L1_rn50
+rn50,Synthbuster,L1,measured,10000,1.0,0.7646,0.7045,0.6665,cand_i3011_s2_0,-0.0413,True,L1_rn50
+rn50,AIGCDetectionBenchmark,L1,measured,152597,1.0,0.6848,0.663,0.663,cand_i3011_s2_0,-0.0413,True,L1_rn50
+rn50,WildRF,L1,measured,2503,1.0,0.8787,0.7899,0.7899,cand_i3011_s2_0,-0.0413,True,L1_rn50
+rn50,CommunityForensics,L2,measured,51636,1.0,0.8204,0.7341,0.7341,cand_i3011_s2_0,-0.0413,True,ABL_rn50
+rn50,DRCT-2M,L2,measured,57000,1.0,0.9235,0.8535,0.8428,cand_i3011_s2_0,-0.0413,True,ABL_rn50
+rn50,RealChain,L2,measured,13999,0.9999,0.7946,0.7246,0.7246,cand_i3011_s2_0,-0.0413,True,ABL_rn50
+rn50,DailyBench-Fake,L2,measured,184588,1.0,0.6793,0.5549,0.5549,cand_i3011_s2_0,-0.0413,True,ABL_rn50
+rn50,DDA-COCO,L2,pending,,,,,,,,,
+rn50,EvalGEN,dev,pending,,,,,,,,,
+rn50,ForenSynths,dev,pending,,,,,,,,,
+s1:i3021,AIGI-Now,L0,measured,36000,1.0,0.9653,0.9064,0.9064,cand_i3021_s1_0,-0.6385,True,ABL_ms1p
+s1:i3021,Chameleon,L0,measured,26033,1.0,0.98,0.9301,0.9265,cand_i3021_s1_0,-0.6385,True,ABL_ms1p
+s1:i3021,SynthWildX,L0,measured,1782,1.0,0.9769,0.9255,0.9439,cand_i3021_s1_0,-0.6385,True,ABL_ms1p
+s1:i3021,AIGIBench,L0,measured,212802,1.0,0.959,0.8831,0.883,cand_i3021_s1_0,-0.6385,True,ABL_ms1p
+s1:i3021,GenImage,L1,measured,100000,1.0,0.9888,0.9729,0.9729,cand_i3021_s1_0,-0.6385,True,L1_ms1p
+s1:i3021,Synthbuster,L1,measured,10000,1.0,0.9988,0.9948,0.9922,cand_i3021_s1_0,-0.6385,True,L1_ms1p
+s1:i3021,AIGCDetectionBenchmark,L1,measured,152597,1.0,0.983,0.9468,0.9468,cand_i3021_s1_0,-0.6385,True,L1_ms1p
+s1:i3021,WildRF,L1,measured,2503,1.0,0.9976,0.974,0.974,cand_i3021_s1_0,-0.6385,True,L1_ms1p
+s1:i3021,CommunityForensics,L2,measured,51636,1.0,0.9864,0.9564,0.9565,cand_i3021_s1_0,-0.6385,True,ABL_ms1p
+s1:i3021,DRCT-2M,L2,measured,57000,1.0,0.9971,0.9913,0.9899,cand_i3021_s1_0,-0.6385,True,ABL_ms1p
+s1:i3021,RealChain,L2,measured,13999,0.9999,0.8875,0.8332,0.8332,cand_i3021_s1_0,-0.6385,True,ABL_ms1p
+s1:i3021,DailyBench-Fake,L2,measured,184588,1.0,0.9293,0.7582,0.7582,cand_i3021_s1_0,-0.6385,True,ABL_ms1p
+s1:i3021,DDA-COCO,L2,pending,,,,,,,,,
+s1:i3021,EvalGEN,dev,pending,,,,,,,,,
+s1:i3021,ForenSynths,dev,pending,,,,,,,,,
+s2:i3028,AIGI-Now,L0,measured,36000,1.0,0.973,0.9188,0.9188,cand_i3028_s2_0,-0.5571,False,ABL_ms2
+s2:i3028,Chameleon,L0,measured,26033,1.0,0.9776,0.9309,0.9326,cand_i3028_s2_0,-0.5571,False,ABL_ms2
+s2:i3028,SynthWildX,L0,measured,1782,1.0,0.982,0.9354,0.9467,cand_i3028_s2_0,-0.5571,False,ABL_ms2
+s2:i3028,AIGIBench,L0,measured,212802,1.0,0.9529,0.8894,0.8895,cand_i3028_s2_0,-0.5571,False,ABL_ms2
+s2:i3028,GenImage,L1,measured,100000,1.0,0.984,0.9691,0.9691,cand_i3028_s2_0,-0.5571,False,L1_ms2
+s2:i3028,Synthbuster,L1,measured,10000,1.0,0.9988,0.9924,0.9887,cand_i3028_s2_0,-0.5571,False,L1_ms2
+s2:i3028,AIGCDetectionBenchmark,L1,measured,152597,1.0,0.9827,0.9546,0.9546,cand_i3028_s2_0,-0.5571,False,L1_ms2
+s2:i3028,WildRF,L1,measured,2503,1.0,0.9972,0.9656,0.9656,cand_i3028_s2_0,-0.5571,False,L1_ms2
+s2:i3028,CommunityForensics,L2,measured,51636,1.0,0.9842,0.9542,0.9543,cand_i3028_s2_0,-0.5571,False,ABL_ms2
+s2:i3028,DRCT-2M,L2,measured,57000,1.0,0.9991,0.9932,0.992,cand_i3028_s2_0,-0.5571,False,ABL_ms2
+s2:i3028,RealChain,L2,measured,13999,0.9999,0.9174,0.852,0.852,cand_i3028_s2_0,-0.5571,False,ABL_ms2
+s2:i3028,DailyBench-Fake,L2,measured,184588,1.0,0.9087,0.7533,0.7533,cand_i3028_s2_0,-0.5571,False,ABL_ms2
+s2:i3028,DDA-COCO,L2,pending,,,,,,,,,
+s2:i3028,EvalGEN,dev,pending,,,,,,,,,
+s2:i3028,ForenSynths,dev,pending,,,,,,,,,
+t0,AIGI-Now,L0,measured,36000,1.0,0.9125,0.8212,0.8212,cand_i3009_s1_0,0.0009,False,ABL_t0
+t0,Chameleon,L0,measured,26033,1.0,0.9506,0.8846,0.8848,cand_i3009_s1_0,0.0009,False,ABL_t0
+t0,SynthWildX,L0,measured,1782,1.0,0.9754,0.9208,0.9355,cand_i3009_s1_0,0.0009,False,ABL_t0
+t0,AIGIBench,L0,measured,212802,1.0,0.9189,0.8269,0.8269,cand_i3009_s1_0,0.0009,False,ABL_t0
+t0,GenImage,L1,measured,100000,1.0,0.9557,0.9034,0.9034,cand_i3009_s1_0,0.0009,False,L1_t0
+t0,Synthbuster,L1,measured,10000,1.0,0.998,0.9851,0.9788,cand_i3009_s1_0,0.0009,False,L1_t0
+t0,AIGCDetectionBenchmark,L1,measured,152597,1.0,0.9434,0.8723,0.8723,cand_i3009_s1_0,0.0009,False,L1_t0
+t0,WildRF,L1,measured,2503,1.0,0.9937,0.9492,0.9493,cand_i3009_s1_0,0.0009,False,L1_t0
+t0,CommunityForensics,L2,measured,51636,1.0,0.9334,0.86,0.8601,cand_i3009_s1_0,0.0009,False,ABL_t0
+t0,DRCT-2M,L2,measured,57000,1.0,0.979,0.9099,0.9444,cand_i3009_s1_0,0.0009,False,ABL_t0
+t0,RealChain,L2,measured,13999,0.9999,0.8739,0.7882,0.7882,cand_i3009_s1_0,0.0009,False,ABL_t0
+t0,DailyBench-Fake,L2,measured,184588,1.0,0.8476,0.746,0.746,cand_i3009_s1_0,0.0009,False,ABL_t0
+t0,DDA-COCO,L2,pending,,,,,,,,,
+t0,EvalGEN,dev,pending,,,,,,,,,
+t0,ForenSynths,dev,pending,,,,,,,,,
+t0t1,AIGI-Now,L0,measured,36000,1.0,0.916,0.8181,0.8181,cand_i3012_s0_0,-0.2421,True,ABL_t0t1
+t0t1,Chameleon,L0,measured,26033,1.0,0.9492,0.8628,0.8565,cand_i3012_s0_0,-0.2421,True,ABL_t0t1
+t0t1,SynthWildX,L0,measured,1782,1.0,0.974,0.9209,0.9332,cand_i3012_s0_0,-0.2421,True,ABL_t0t1
+t0t1,AIGIBench,L0,measured,212802,1.0,0.9122,0.8177,0.8177,cand_i3012_s0_0,-0.2421,True,ABL_t0t1
+t0t1,GenImage,L1,measured,100000,1.0,0.9506,0.892,0.892,cand_i3012_s0_0,-0.2421,True,L1_t0t1
+t0t1,Synthbuster,L1,measured,10000,1.0,0.9981,0.9879,0.979,cand_i3012_s0_0,-0.2421,True,L1_t0t1
+t0t1,AIGCDetectionBenchmark,L1,measured,152597,1.0,0.9378,0.8576,0.8576,cand_i3012_s0_0,-0.2421,True,L1_t0t1
+t0t1,WildRF,L1,measured,2503,1.0,0.9936,0.9584,0.9584,cand_i3012_s0_0,-0.2421,True,L1_t0t1
+t0t1,CommunityForensics,L2,measured,51636,1.0,0.9207,0.8452,0.8451,cand_i3012_s0_0,-0.2421,True,ABL_t0t1
+t0t1,DRCT-2M,L2,measured,57000,1.0,0.9733,0.8865,0.9396,cand_i3012_s0_0,-0.2421,True,ABL_t0t1
+t0t1,RealChain,L2,measured,13999,0.9999,0.871,0.7952,0.7952,cand_i3012_s0_0,-0.2421,True,ABL_t0t1
+t0t1,DailyBench-Fake,L2,measured,184588,1.0,0.8632,0.7571,0.7571,cand_i3012_s0_0,-0.2421,True,ABL_t0t1
+t0t1,DDA-COCO,L2,pending,,,,,,,,,
+t0t1,EvalGEN,dev,pending,,,,,,,,,
+t0t1,ForenSynths,dev,pending,,,,,,,,,
+t2o,AIGI-Now,L0,measured,36000,1.0,0.9667,0.9145,0.9145,cand_i3012_s1_0,-0.4379,False,ABL_t2o
+t2o,Chameleon,L0,measured,26033,1.0,0.9833,0.94,0.943,cand_i3012_s1_0,-0.4379,False,ABL_t2o
+t2o,SynthWildX,L0,measured,1782,1.0,0.9817,0.9137,0.9416,cand_i3012_s1_0,-0.4379,False,ABL_t2o
+t2o,AIGIBench,L0,measured,212802,1.0,0.9583,0.8815,0.8815,cand_i3012_s1_0,-0.4379,False,ABL_t2o
+t2o,GenImage,L1,measured,100000,1.0,0.9839,0.9673,0.9673,cand_i3012_s1_0,-0.4379,False,L1_t2o
+t2o,Synthbuster,L1,measured,10000,1.0,0.999,0.9946,0.9919,cand_i3012_s1_0,-0.4379,False,L1_t2o
+t2o,AIGCDetectionBenchmark,L1,measured,152597,1.0,0.9817,0.95,0.95,cand_i3012_s1_0,-0.4379,False,L1_t2o
+t2o,WildRF,L1,measured,2503,1.0,0.996,0.9624,0.9624,cand_i3012_s1_0,-0.4379,False,L1_t2o
+t2o,CommunityForensics,L2,measured,51636,1.0,0.99,0.9503,0.9504,cand_i3012_s1_0,-0.4379,False,ABL_t2o
+t2o,DRCT-2M,L2,measured,57000,1.0,0.9982,0.9934,0.9902,cand_i3012_s1_0,-0.4379,False,ABL_t2o
+t2o,RealChain,L2,measured,13999,0.9999,0.8958,0.8063,0.8063,cand_i3012_s1_0,-0.4379,False,ABL_t2o
+t2o,DailyBench-Fake,L2,measured,184588,1.0,0.9378,0.8086,0.8086,cand_i3012_s1_0,-0.4379,False,ABL_t2o
+t2o,DDA-COCO,L2,pending,,,,,,,,,
+t2o,EvalGEN,dev,pending,,,,,,,,,
+t2o,ForenSynths,dev,pending,,,,,,,,,
+v2l14,AIGI-Now,L0,measured,36000,1.0,0.941,0.8759,0.8759,cand_i3029_s1_0,-0.3242,True,ABL_v2l14
+v2l14,Chameleon,L0,measured,26033,1.0,0.8429,0.7614,0.7641,cand_i3029_s1_0,-0.3242,True,ABL_v2l14
+v2l14,SynthWildX,L0,measured,1782,1.0,0.9491,0.8487,0.8866,cand_i3029_s1_0,-0.3242,True,ABL_v2l14
+v2l14,AIGIBench,L0,measured,212802,1.0,0.8887,0.8021,0.8021,cand_i3029_s1_0,-0.3242,True,ABL_v2l14
+v2l14,GenImage,L1,measured,100000,1.0,0.7979,0.7877,0.7877,cand_i3029_s1_0,-0.3242,True,L1_v2l14
+v2l14,Synthbuster,L1,measured,10000,1.0,0.9798,0.9209,0.8664,cand_i3029_s1_0,-0.3242,True,L1_v2l14
+v2l14,AIGCDetectionBenchmark,L1,measured,152597,1.0,0.7742,0.7424,0.7424,cand_i3029_s1_0,-0.3242,True,L1_v2l14
+v2l14,WildRF,L1,measured,2503,1.0,0.9618,0.8961,0.8961,cand_i3029_s1_0,-0.3242,True,L1_v2l14
+v2l14,CommunityForensics,L2,measured,51636,1.0,0.9042,0.8602,0.8604,cand_i3029_s1_0,-0.3242,True,ABL_v2l14
+v2l14,DRCT-2M,L2,measured,57000,1.0,0.9729,0.9165,0.8924,cand_i3029_s1_0,-0.3242,True,ABL_v2l14
+v2l14,RealChain,L2,measured,13999,0.9999,0.8608,0.777,0.777,cand_i3029_s1_0,-0.3242,True,ABL_v2l14
+v2l14,DailyBench-Fake,L2,measured,184588,1.0,0.8597,0.7412,0.7412,cand_i3029_s1_0,-0.3242,True,ABL_v2l14
+v2l14,DDA-COCO,L2,pending,,,,,,,,,
+v2l14,EvalGEN,dev,pending,,,,,,,,,
+v2l14,ForenSynths,dev,pending,,,,,,,,,

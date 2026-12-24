@@ -1,0 +1,85 @@
+method,benchmark,bacc,auroc,n,coverage,source
+Frozen DINOv3-H,AIGI-Now,0.7751,0.8846,36000.0,1.0,sota_matrix.csv
+Frozen DINOv3-H,Chameleon,0.8282,0.9247,26033.0,1.0,sota_matrix.csv
+Frozen DINOv3-H,SynthWildX,0.8778,0.9554,1782.0,1.0,sota_matrix.csv
+Frozen DINOv3-H,AIGIBench,0.8057,0.9048,212802.0,1.0,sota_matrix.csv
+Frozen DINOv3-H,GenImage,0.8833,0.9433,100000.0,1.0,sota_matrix.csv
+Frozen DINOv3-H,Synthbuster,0.9778,0.9935,10000.0,1.0,sota_matrix.csv
+Frozen DINOv3-H,AIGCDetectionBenchmark,0.8418,0.925,152597.0,1.0,sota_matrix.csv
+Frozen DINOv3-H,WildRF,0.9285,0.9812,2503.0,1.0,sota_matrix.csv
+Frozen DINOv3-H,CommunityForensics,0.8276,0.9037,51636.0,1.0,sota_matrix.csv
+Frozen DINOv3-H,DRCT-2M,0.8928,0.9681,57000.0,1.0,sota_matrix.csv
+Frozen DINOv3-H,RealChain,0.7644,0.8419,13999.0,0.9999,sota_matrix.csv
+Frozen DINOv3-H,DailyBench-Fake,0.7067,0.8149,184588.0,1.0,sota_matrix.csv
+Standard BCE,AIGI-Now,0.8728,0.9518,36000.0,1.0,sota_matrix.csv
+Standard BCE,Chameleon,0.8474,0.9508,26033.0,1.0,sota_matrix.csv
+Standard BCE,SynthWildX,0.9019,0.9714,1782.0,1.0,sota_matrix.csv
+Standard BCE,AIGIBench,0.8643,0.9406,212802.0,1.0,sota_matrix.csv
+Standard BCE,GenImage,0.9592,0.9799,100000.0,1.0,sota_matrix.csv
+Standard BCE,Synthbuster,0.9882,0.9989,10000.0,1.0,sota_matrix.csv
+Standard BCE,AIGCDetectionBenchmark,0.9416,0.9796,152597.0,1.0,sota_matrix.csv
+Standard BCE,WildRF,0.9505,0.9875,2503.0,1.0,sota_matrix.csv
+Standard BCE,CommunityForensics,0.9521,0.9897,51636.0,1.0,sota_matrix.csv
+Standard BCE,DRCT-2M,0.9878,0.9951,57000.0,1.0,sota_matrix.csv
+Standard BCE,RealChain,0.7883,0.8681,13999.0,0.9999,sota_matrix.csv
+Standard BCE,DailyBench-Fake,0.7695,0.8794,184588.0,1.0,sota_matrix.csv
+ForenEvolve (s0),AIGI-Now,0.9473,0.9813,36000.0,1.0,sota_matrix.csv
+ForenEvolve (s0),Chameleon,0.9487,0.99,26033.0,1.0,sota_matrix.csv
+ForenEvolve (s0),SynthWildX,0.9437,0.991,1782.0,1.0,sota_matrix.csv
+ForenEvolve (s0),AIGIBench,0.8821,0.9581,212802.0,1.0,sota_matrix.csv
+ForenEvolve (s0),GenImage,0.9757,0.9922,100000.0,1.0,sota_matrix.csv
+ForenEvolve (s0),Synthbuster,0.9972,1.0,10000.0,1.0,sota_matrix.csv
+ForenEvolve (s0),AIGCDetectionBenchmark,0.9642,0.9905,152597.0,1.0,sota_matrix.csv
+ForenEvolve (s0),WildRF,0.984,0.999,2503.0,1.0,sota_matrix.csv
+ForenEvolve (s0),CommunityForensics,0.9709,0.9941,51636.0,1.0,sota_matrix.csv
+ForenEvolve (s0),DRCT-2M,0.9926,0.9994,57000.0,1.0,sota_matrix.csv
+ForenEvolve (s0),RealChain,0.8491,0.9377,13999.0,0.9999,sota_matrix.csv
+ForenEvolve (s0),DailyBench-Fake,0.8652,0.9453,184588.0,1.0,sota_matrix.csv
+SAFE,AIGCDetectionBenchmark,0.9258,0.9672,152597.0,1.0,coverage_REC_safe_recipe_safe.json
+SAFE,AIGI-Now,0.8961,0.9401,36000.0,1.0,coverage_REC_safe_recipe_safe.json
+SAFE,AIGIBench,0.8537,0.9332,212802.0,1.0,coverage_REC_safe_recipe_safe.json
+SAFE,Chameleon,0.8497,0.9617,26033.0,1.0,coverage_REC_safe_recipe_safe.json
+SAFE,CommunityForensics,0.9158,0.9525,51636.0,1.0,coverage_REC_safe_recipe_safe.json
+SAFE,DRCT-2M,0.9777,0.9933,57000.0,1.0,coverage_REC_safe_recipe_safe.json
+SAFE,DailyBench-Fake,0.7879,0.9248,184588.0,1.0,coverage_REC_safe_recipe_safe.json
+SAFE,GenImage,0.9484,0.967,100000.0,1.0,coverage_REC_safe_recipe_safe.json
+SAFE,RealChain,0.8419,0.8893,13999.0,0.9999,coverage_REC_safe_recipe_safe.json
+SAFE,SynthWildX,0.8774,0.9675,1782.0,1.0,coverage_REC_safe_recipe_safe.json
+SAFE,Synthbuster,0.9848,0.995,10000.0,1.0,coverage_REC_safe_recipe_safe.json
+SAFE,WildRF,0.9409,0.9896,2503.0,1.0,coverage_REC_safe_recipe_safe.json
+Effort (v1),AIGCDetectionBenchmark,0.9265,0.9675,152597.0,1.0,coverage_REC_effort_recipe_effort.json
+Effort (v1),AIGI-Now,0.8956,0.9447,36000.0,1.0,coverage_REC_effort_recipe_effort.json
+Effort (v1),AIGIBench,0.8787,0.9499,212802.0,1.0,coverage_REC_effort_recipe_effort.json
+Effort (v1),Chameleon,0.9236,0.9742,26033.0,1.0,coverage_REC_effort_recipe_effort.json
+Effort (v1),CommunityForensics,0.9415,0.9766,51636.0,1.0,coverage_REC_effort_recipe_effort.json
+Effort (v1),DRCT-2M,0.9891,0.9963,57000.0,1.0,coverage_REC_effort_recipe_effort.json
+Effort (v1),DailyBench-Fake,0.7969,0.9114,184588.0,1.0,coverage_REC_effort_recipe_effort.json
+Effort (v1),GenImage,0.9533,0.9751,100000.0,1.0,coverage_REC_effort_recipe_effort.json
+Effort (v1),RealChain,0.8363,0.8927,13999.0,0.9999,coverage_REC_effort_recipe_effort.json
+Effort (v1),SynthWildX,0.9147,0.9733,1782.0,1.0,coverage_REC_effort_recipe_effort.json
+Effort (v1),Synthbuster,0.9874,0.9974,10000.0,1.0,coverage_REC_effort_recipe_effort.json
+Effort (v1),WildRF,0.9628,0.9905,2503.0,1.0,coverage_REC_effort_recipe_effort.json
+Effort,AIGCDetectionBenchmark,0.9266,0.9677,152597.0,1.0,coverage_REC_effort2_recipe_effort.json
+Effort,AIGI-Now,0.896,0.945,36000.0,1.0,coverage_REC_effort2_recipe_effort.json
+Effort,AIGIBench,0.8791,0.9501,212802.0,1.0,coverage_REC_effort2_recipe_effort.json
+Effort,Chameleon,0.9231,0.9742,26033.0,1.0,coverage_REC_effort2_recipe_effort.json
+Effort,CommunityForensics,0.9419,0.9767,51636.0,1.0,coverage_REC_effort2_recipe_effort.json
+Effort,DRCT-2M,0.9893,0.9964,57000.0,1.0,coverage_REC_effort2_recipe_effort.json
+Effort,DailyBench-Fake,0.7973,0.912,184588.0,1.0,coverage_REC_effort2_recipe_effort.json
+Effort,GenImage,0.9535,0.9753,100000.0,1.0,coverage_REC_effort2_recipe_effort.json
+Effort,RealChain,0.8366,0.8932,13999.0,0.9999,coverage_REC_effort2_recipe_effort.json
+Effort,SynthWildX,0.9135,0.9734,1782.0,1.0,coverage_REC_effort2_recipe_effort.json
+Effort,Synthbuster,0.9873,0.9974,10000.0,1.0,coverage_REC_effort2_recipe_effort.json
+Effort,WildRF,0.9616,0.9906,2503.0,1.0,coverage_REC_effort2_recipe_effort.json
+DDA-align,AIGCDetectionBenchmark,0.9038,0.9717,152597.0,1.0,coverage_REC_dda_recipe_dda.json
+DDA-align,AIGI-Now,0.7959,0.8939,36000.0,1.0,coverage_REC_dda_recipe_dda.json
+DDA-align,AIGIBench,0.8527,0.935,212802.0,1.0,coverage_REC_dda_recipe_dda.json
+DDA-align,Chameleon,0.8264,0.9174,26033.0,1.0,coverage_REC_dda_recipe_dda.json
+DDA-align,CommunityForensics,0.939,0.9849,51636.0,1.0,coverage_REC_dda_recipe_dda.json
+DDA-align,DRCT-2M,0.9862,0.9981,57000.0,1.0,coverage_REC_dda_recipe_dda.json
+DDA-align,DailyBench-Fake,0.796,0.8812,184588.0,1.0,coverage_REC_dda_recipe_dda.json
+DDA-align,GenImage,0.9452,0.9909,100000.0,1.0,coverage_REC_dda_recipe_dda.json
+DDA-align,RealChain,0.7556,0.8768,13999.0,0.9999,coverage_REC_dda_recipe_dda.json
+DDA-align,SynthWildX,0.8859,0.9655,1782.0,1.0,coverage_REC_dda_recipe_dda.json
+DDA-align,Synthbuster,0.968,0.9949,10000.0,1.0,coverage_REC_dda_recipe_dda.json
+DDA-align,WildRF,0.9157,0.9765,2503.0,1.0,coverage_REC_dda_recipe_dda.json

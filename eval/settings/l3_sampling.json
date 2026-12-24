@@ -1,0 +1,89 @@
+{
+  "n_per_benchmark": 4000,
+  "seed": 20260915,
+  "excluded": {
+    "OpenFake": "training source",
+    "CommunityForensics": "manifest points into the deleted parquet unpack dir"
+  },
+  "total": 40285,
+  "benchmarks": {
+    "AIGCDetectionBenchmark": {
+      "pool": 152598,
+      "n": 4000,
+      "real": 1994,
+      "fake": 2006,
+      "generators": 17
+    },
+    "AIGI-Now": {
+      "pool": 36000,
+      "n": 4000,
+      "real": 1998,
+      "fake": 2002,
+      "generators": 18
+    },
+    "AIGIBench": {
+      "pool": 212802,
+      "n": 4000,
+      "real": 1988,
+      "fake": 2012,
+      "generators": 25
+    },
+    "Chameleon": {
+      "pool": 26033,
+      "n": 4000,
+      "real": 2284,
+      "fake": 1716,
+      "generators": 1
+    },
+    "DDA-COCO": {
+      "pool": 34969,
+      "n": 4000,
+      "real": 577,
+      "fake": 3423,
+      "generators": 6
+    },
+    "EvalGEN": {
+      "pool": 60298,
+      "n": 4000,
+      "real": 331,
+      "fake": 3669,
+      "generators": 5
+    },
+    "ForenSynths": {
+      "pool": 90329,
+      "n": 4000,
+      "real": 1993,
+      "fake": 2007,
+      "generators": 13
+    },
+    "GenImage": {
+      "pool": 100000,
+      "n": 4000,
+      "real": 2000,
+      "fake": 2000,
+      "generators": 8
+    },
+    "SynthWildX": {
+      "pool": 1782,
+      "n": 1782,
+      "real": 428,
+      "fake": 1354,
+      "generators": 3
+    },
+    "Synthbuster": {
+      "pool": 10000,
+      "n": 4000,
+      "real": 400,
+      "fake": 3600,
+      "generators": 9
+    },
+    "WildRF": {
+      "pool": 2503,
+      "n": 2503,
+      "real": 1251,
+      "fake": 1252,
+      "generators": 3
+    }
+  },
+  "note": "Cut from the benchmark manifests, not from the feature caches, so every row has a path and the same rows can be pushed through any backbone. Required for T2, where adapting the backbone invalidates every cached feature."
+}

@@ -21,6 +21,18 @@ pip install -r model/requirements.txt
 python model/inference.py photo1.jpg generated.png
 ```
 
+## 评测复现
+
+```bash
+pip install -r eval/requirements.txt
+python eval/scripts/build_eval_manifests.py --only SynthWildX
+python eval/scripts/eval_released.py --manifest-dir eval_output/manifests --benchmark SynthWildX \
+    --base /path/to/dinov3-vith16plus-pretrain-lvd1689m --out eval_output/released_eval.csv
+```
+
+该脚本只依赖发布包 `model/` 与 benchmark manifest，不依赖内部运行目录或特征缓存。
+完整协议与环境变量见 `eval/README.md`。
+
 ## 主实验结果速览
 
 12 个公开 benchmark 全量评测（848,940 张），固定训练阈值 −0.6158：

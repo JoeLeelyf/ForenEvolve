@@ -269,6 +269,49 @@ def evalgen() -> list[dict]:
     return out
 
 
+def drct_2m() -> list[dict]:
+    """DRCT-2M/<generator>/*.jpg plus COCO val2017 reals.
+
+    The 13 generator directories that make up the benchmark carry 4,000 fakes
+    each (52,000); the negatives are the same 5,000 COCO val2017 originals the
+    DDA-COCO and EvalGEN columns use. Three inpainting directories ship next to
+    them in the download (stable-diffusion-2-inpainting, stable-diffusion-
+    inpainting, stable-diffusion-xl-1.0-inpainting-0.1) but are not part of the
+    benchmark's generator set and are excluded, matching the archived manifest.
+    """
+    base = f"{ROOT_EVAL}/DRCT-2M"
+    out = _rows(_files(COCO_REAL), 0, "real:coco_val2017", "DRCT-2M")
+    for g in sorted(os.listdir(base)):
+        if not os.path.isdir(f"{base}/{g}") or "inpainting" in g:
+            continue
+        out += _rows(_files(f"{base}/{g}"), 1, g, "DRCT-2M")
+    return out
+
+
+def realchain() -> list[dict]:
+    """RealChain/<generator>/*.jpg (1,000 each, seven generators) plus
+    RealChain/Real (7,000 reals). `degradation_chains.json` is metadata, not
+    images, and is skipped.
+    """
+    base = f"{ROOT_EVAL}/RealChain"
+    out = _rows(_files(f"{base}/Real"), 0, "real:realchain", "RealChain")
+    for g in sorted(os.listdir(base)):
+        if not os.path.isdir(f"{base}/{g}") or g == "Real":
+            continue
+        out += _rows(_files(f"{base}/{g}"), 1, g, "RealChain")
+    return out
+
+
+def dailybench_fake() -> list[dict]:
+    """DailyBench/FakeBench/<generator>/{0_real,1_fake}/<shard>/<file>.jpg.
+
+    Each generator ships its own real source alongside its fakes; the generator
+    key is the first directory below FakeBench, labels come from 0_real/1_fake
+    at any depth underneath.
+    """
+    return _by_label_dirs(f"{ROOT_EVAL}/DailyBench/FakeBench", "DailyBench-Fake")
+
+
 BUILDERS = {
     "Chameleon": chameleon,
     "AIGIBench": aigibench,
@@ -283,6 +326,9 @@ BUILDERS = {
     "WildRF": wildrf,
     "DDA-COCO": dda_coco,
     "EvalGEN": evalgen,
+    "DRCT-2M": drct_2m,
+    "RealChain": realchain,
+    "DailyBench-Fake": dailybench_fake,
 }
 
 

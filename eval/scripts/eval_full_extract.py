@@ -20,6 +20,7 @@ import argparse
 import glob
 import io
 import os
+import sys
 import time
 
 import numpy as np
@@ -29,6 +30,11 @@ from PIL import Image
 from torch.utils.data import DataLoader, Dataset
 
 Image.MAX_IMAGE_PIXELS = None
+
+# The method tree (harness/, programs/) lives beside eval/ in this repo.
+_METHOD = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "method"))
+if _METHOD not in sys.path:
+    sys.path.insert(0, _METHOD)
 
 MANIFESTS = os.environ.get("EVAL_MANIFESTS", "eval_output/manifests")
 FEATS = os.environ.get("EVAL_FEATS", "eval_output/feats")

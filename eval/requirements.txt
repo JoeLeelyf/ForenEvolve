@@ -1,0 +1,15 @@
+# Released inference + standalone evaluation (model/requirements.txt covers inference only)
+torch>=2.1
+transformers>=4.56
+peft>=0.17
+pillow
+numpy
+modelscope
+# Evaluation scripts (manifests, metrics, harness imports)
+pandas>=2.0
+pyarrow
+scikit-learn
+# Optional views used by the search harness (vae_rec / npr etc.)
+diffusers
+scipy
+zstandard

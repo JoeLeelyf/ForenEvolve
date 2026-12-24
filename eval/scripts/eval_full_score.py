@@ -32,11 +32,17 @@ import glob
 import importlib
 import json
 import os
+import sys
 
 import numpy as np
 
 FEATS = os.environ.get("EVAL_FEATS", "eval_output/feats")
 OUT = os.environ.get("EVAL_OUT", "eval_output/results")
+
+# The method tree (harness/, programs/) lives beside eval/ in this repo.
+_METHOD = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "method"))
+if _METHOD not in sys.path:
+    sys.path.insert(0, _METHOD)
 
 
 def _auc(y: np.ndarray, s: np.ndarray) -> float:

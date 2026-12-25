@@ -1,103 +1,191 @@
-# ForenEvolve
 
-**Hypothesis-Driven Program Evolution for AI-Generated Image Detection**
+<h1 align="center">
+  <font color=#1c6b62>ForenEvolve</font>: Hypothesis-Driven Program Evolution for AI-Generated Image Detection
+</h1>
 
-**Accepted at ICLR 2027**
+<p align="center">
+  <a href="docs/assets/preprint.pdf" style="margin-right: 10px;">
+    <img src="https://img.shields.io/badge/ICLR-2027-1c6b62.svg">
+  </a>
+  <a href="https://modelscope.cn/models/joeleelyf/ForenEvolve" style="margin-right: 10px;">
+    <img src="https://img.shields.io/badge/ModelScope-ForenEvolve-624aff">
+  </a>
+  <a href="https://joeleelyf.github.io/ForenEvolve/" style="margin-right: 10px;">
+    <img src="https://img.shields.io/badge/Project-ForenEvolve-black?logo=github">
+  </a>
+</p>
 
-[Project Page](https://joeleelyf.github.io/ForenEvolve/) · [Paper](docs/assets/preprint.pdf) · [Model weights](https://modelscope.cn/models/joeleelyf/ForenEvolve) · [Evaluation protocol](eval/)
+<p align="center">
+  Yifei Li, Jihang Wu, Yanran Zhang, Yu Zheng, Lei Chen, Jie Zhou, Jiwen Lu<br>
+  Department of Automation, Tsinghua University<br>
+  <b>Accepted at ICLR 2027</b>
+</p>
 
-Yifei Li, Jihang Wu, Yanran Zhang, Yu Zheng, Lei Chen, Jie Zhou, Jiwen Lu
-Department of Automation, Tsinghua University
+> **Abstract:** Developing an AI-generated image detector involves coupled choices: which forensic cues to extract, how to preserve them under image processing, and how to adapt pretrained features without overfitting to known generators. Because these choices interact, a revision's value becomes clear only after testing across image sources and processing conditions, so automation requires feedback that shows where a revision helps or fails and a record that carries this evidence forward. We introduce **ForenEvolve**, an agentic framework for hypothesis-driven evolution of detector programs. Its search space spans three nested capability tiers: frozen forensic feature views and readouts, training-image transformations, and low-rank backbone adaptation with programmable losses. Before each experiment, a language-model agent records a hypothesis and predicted outcome; the revision is then measured across image sources and processed copies of the same images, with controlled revisions compared against their parents. Persistent experimental lineages link each outcome to its prediction, so later revisions build on accumulated evidence. The discovered detector reaches 94.34% mean balanced accuracy across 12 public benchmarks, exceeding the strongest published detector by 9.12 percentage points; it ranks first on nine, including all four excluded from search, where it reduces mean balanced error by 55% relative to the best published result. With the same backbone and training data, it exceeds standard adaptation by 4.14 points overall and outperforms three transplanted state-of-the-art recipes on every benchmark.
 
-ForenEvolve is an agentic framework that evolves AI-generated image (AIGI) detector programs through registered, hypothesis-driven experiments. A language-model agent proposes a revision and, before training, records the hypothesis and predicted outcome in a research card. The revision is then measured across image sources and processed copies of the same images, compared against a controlled parent, and archived in a persistent experimental lineage, so later revisions build on accumulated evidence rather than a single score. The search spans three nested capability tiers: frozen forensic feature views and readouts (T0), training-image transformations (T1), and low-rank backbone adaptation with programmable losses (T2).
+## 🌟 Introduction
 
-The discovered detector reaches **94.34% mean balanced accuracy** on 12 public benchmarks (848,940 images), 9.12 points above the strongest published detector. It ranks first on 9 of the 12 benchmarks, including all four excluded from search.
+### 🎯 Core Capabilities
+Instead of scoring candidate programs by a single number, ForenEvolve treats every experiment as a **registered test of a stated prediction**:
+- **Hypothesis-Driven Revision**: Before training, the agent writes a *research card* with the question, the edited component, the predicted outcome and a falsification criterion.
+- **Condition-Level Feedback**: Each revision is measured across image sources and across processed copies (compression, resizing and their compositions) of the same images, so tradeoffs hidden by the aggregate objective become visible.
+- **Experimental Lineages**: Outcomes are archived with their program and prediction; a research question stays open across revisions, and later edits can retrieve and combine measured components from other streams.
+- **LLM-Free Inference**: The selected detector runs with fixed parameters and no language model at inference.
 
-## Repository layout
+<p align="center">
+  <img src="docs/assets/teaser.png" alt="ForenEvolve overview" width="95%">
+</p>
+
+### 🧩 Nested Capability Tiers
+The search space is organised by cost, so inexpensive experiments continue alongside costly ones and higher tiers can reuse components found by lower tiers:
+
+| Tier | What the program may change | Median cost per candidate |
+|---|---|---|
+| **T0** | Frozen-feature views, their combination, the readout and its training loss | ~14 s |
+| **T1** | + training-image operations (`train_image_op`) applied before the backbone sees the pixels | ~2,000 s |
+| **T2** | + LoRA adaptation of the backbone with a programmable loss (`adapt_loss`) | ~1,600 s |
+
+Only the training side changes; views, evaluation rows and thresholds stay fixed, so T0/T1/T2 candidates are compared on the same terms.
+
+## 🚀 Methodology
+
+Each round of ForenEvolve runs a **registered test**:
+
+1. **Propose**: The language-model agent reads context from the archive — the stream's open question, its preceding experiment, recent results and the strongest programs across streams — and writes a research card together with an executable detector program.
+2. **Control**: In a controlled revision, the candidate differs from its measured parent in exactly one component; a source check enforces this before execution. Open exploration may combine components from several measured programs.
+3. **Measure**: The program is trained and scored, producing a condition vector over development sources and processing conditions; the search objective $J$ averages source scores with the mean processing score.
+4. **Archive**: The observation is stored with the program, its parent and its prediction, so the next card can test, refine or abandon the hypothesis.
+
+<p align="center">
+  <img src="docs/assets/method.png" alt="ForenEvolve method" width="95%">
+</p>
+
+## 📈 Experimental Results
+
+Pooled balanced accuracy (bACC, %) at a single threshold selected on training data. **L0** benchmarks give anonymous per-benchmark feedback, **L1** enter only an aggregate score, and **L2** are excluded from search.
+
+| Method | L0 | L1 | L2 | All 12 |
+|---|---:|---:|---:|---:|
+| *Published detectors* | | | | |
+| DDA | 81.65 | 89.98 | 82.08 | 84.57 |
+| GAPL | 80.65 | 92.30 | 80.75 | 84.57 |
+| BCNet | 82.98 | 96.60 | 76.09 | 85.22 |
+| OmniVL-Guard-2B | 81.43 | 86.61 | 73.32 | 80.45 |
+| FakeVLM | 77.52 | 80.47 | 77.88 | 78.62 |
+| *Same backbone and training data (DINOv3-H+, OpenFake-20K)* | | | | |
+| Frozen-feature reference | 82.17 | 90.79 | 79.79 | 84.25 |
+| Standard BCE adaptation | 87.16 | 95.99 | 87.44 | 90.20 |
+| SAFE† | 86.92 | 95.00 | 88.08 | 90.00 |
+| Effort† | 90.29 | 95.73 | 89.13 | 91.72 |
+| DDA-style data† | 84.02 | 93.32 | 86.92 | 88.09 |
+| **ForenEvolve** | **93.05** | **98.03** | **91.95** | **94.34** |
+
+† Core recipe transplanted onto the same backbone and training data. Per-benchmark results for all 12 benchmarks (848,940 images) are in [`model/README.md`](model/README.md) and [`eval/results/`](eval/results/).
+
+**Search-excluded benchmarks (L2)**: ForenEvolve ranks first on all four, reducing mean balanced error by 55% relative to the best published result.
+
+<p align="center">
+  <img src="docs/assets/evidence.png" alt="Experimental evidence in program revision" width="95%">
+</p>
+
+The lineage above shows how the final detector was reached: JPEG trials raised processing robustness (`d5`) but lowered $J$; at round 35 the agent retrieved the round-28 program and added a patch-variance floor measured in another stream.
+
+## 🛠️ Usage
+
+### Repository Structure
 
 | Path | Contents |
 |---|---|
-| `method/` | Search harness and language-model proposer: detector-program interface, T0/T1/T2 execution, research cards and lineage archive, promotion gates, and the program found in the main run |
-| `model/` | Discovered detector weights and inference: rank-8 LoRA adapter on DINOv3-ViT-H+/16, linear readout (`head.json`), standalone inference, checksums |
-| `eval/` | Evaluation protocol: benchmark manifests, released-model evaluator, per-benchmark results, and same-backbone recipe comparison |
-| `docs/` | Source of the project page (`index.html` + assets), served with GitHub Pages from `main /docs` |
+| `method/` | Search harness and language-model proposer: detector-program interface, T0/T1/T2 execution, research cards and lineage archive, promotion gates, and the discovered program |
+| `model/` | Detector weights and inference: rank-8 LoRA adapter on DINOv3-ViT-H+/16, linear readout (`head.json`), `inference.py`, checksums |
+| `eval/` | Evaluation protocol: manifest builder, released-model evaluator, benchmark settings and result tables |
+| `docs/` | Project page source (served by GitHub Pages) |
 
-## Quick start: inference
+### Requirements
+- **Inference**: `pip install -r model/requirements.txt` (PyTorch ≥ 2.1, `transformers` ≥ 4.56, `peft` ≥ 0.17, `modelscope`).
+- **Evaluation**: `pip install -r eval/requirements.txt`.
+- **Search**: versions of the original runtime are listed in `method/requirements.remote.txt`; proposals use an OpenAI-compatible endpoint (e.g. a locally served Qwen model).
+- **Backbone**: the official [DINOv3-ViT-H+/16](https://modelscope.cn/models/facebook/dinov3-vith16plus-pretrain-lvd1689m) checkpoint, downloaded automatically from ModelScope or passed as a local directory.
+
+### Model Weights
+Download the released adapter and readout from [ModelScope](https://modelscope.cn/models/joeleelyf/ForenEvolve) (the same files are in `model/`):
 
 ```bash
-pip install -r model/requirements.txt
-python model/inference.py photo1.jpg generated.png            # base model is fetched from ModelScope
-python model/inference.py --base /path/to/dinov3-vith16plus-pretrain-lvd1689m img.jpg   # or a local copy
+modelscope download --model joeleelyf/ForenEvolve --local_dir ForenEvolve
 ```
 
-Each image prints one JSON line with `score` (higher = more likely AI-generated), the frozen
-`threshold` (−0.6158) and `fake = score >= threshold`. The score is a linear decision value, not a
-calibrated probability. Preprocessing (three centre-crop views, DINOv3-H+ with merged LoRA, pooled
-readout) is documented in [`model/README.md`](model/README.md).
-
-## Reproducing the evaluation
+### Inference
 
 ```bash
-pip install -r eval/requirements.txt
+# The DINOv3 backbone is fetched from ModelScope
+python model/inference.py photo1.jpg generated.png
 
-# 1) Build manifests for the benchmarks you have locally (see eval/README.md for path variables)
+# Or use a local copy of the backbone
+python model/inference.py --base /path/to/dinov3-vith16plus-pretrain-lvd1689m img.jpg
+```
+
+Each image prints one JSON line with `image`, `score`, `threshold` (−0.6158) and `fake`. `score` is a linear decision value (higher = more likely AI-generated), not a calibrated probability; `fake = score >= threshold`.
+
+### Data Preparation
+Benchmark images are not redistributed. Place them under the roots below (all paths can be overridden by environment variables; see [`eval/README.md`](eval/README.md)):
+
+| Variable | Contents | Default |
+|---|---|---|
+| `AIGI_EVAL_ROOT` | `synthwildx/`, `genimage/`, `synthbuster/`, `chameleon/`, `aigibench/`, `aigi_now/`, `community_forensics/` | `data/aigi` |
+| `EVAL_ROOT` | `AIGCDetectionBenchmark/`, `WildRF/`, `DRCT-2M/`, `RealChain/`, `DailyBench/FakeBench/` | `data` |
+| `COCO_REAL` | COCO val2017 real images | `data/coco/val2017` |
+
+### Evaluation
+
+- build manifests: generate a unified manifest for each benchmark.
+```bash
+AIGI_EVAL_ROOT=/path/to/aigi EVAL_ROOT=/path/to/eval_root \
+COCO_REAL=/path/to/coco/val2017 EVAL_OUT=eval_output/manifests \
 python eval/scripts/build_eval_manifests.py --only SynthWildX
-
-# 2) Score the released adapter + head with the fixed threshold
-python eval/scripts/eval_released.py \
-  --manifest-dir eval_output/manifests --benchmark SynthWildX \
-  --base /path/to/dinov3-vith16plus-pretrain-lvd1689m \
-  --out eval_output/released_eval.csv
 ```
 
-`eval_released.py` writes per-benchmark `n / coverage / threshold / AUROC / bACC / accuracy` rows and
-a macro-average JSON. It uses the same preprocessing and scoring path as `model/inference.py` and does
-not depend on internal run directories or feature caches. The full protocol — preprocessing, fixed
-threshold, benchmark visibility levels, and bootstrap procedure — is in [`eval/README.md`](eval/README.md).
+- evaluate: score the released adapter and head with the fixed training-set threshold.
+```bash
+python eval/scripts/eval_released.py \
+    --manifest-dir eval_output/manifests \
+    --benchmark SynthWildX \
+    --base /path/to/dinov3-vith16plus-pretrain-lvd1689m \
+    --out eval_output/released_eval.csv
+```
 
-## Main results
+The evaluator writes per-benchmark `n / coverage / threshold / AUROC / bACC / accuracy` to CSV and a macro-averaged JSON next to it. It uses the same preprocessing and scoring path as `model/inference.py`; omit `--benchmark` to run all manifests, or add `--limit N` for a quick smoke test.
 
-Pooled balanced accuracy (%) and AUROC at the single training-selected threshold (full coverage of
-848,940 images). Search visibility: **L0** — anonymous per-benchmark feedback; **L1** — aggregate
-metric feedback only; **L2** — excluded from search.
+### Program Search
 
-| Level | Benchmark | n | bACC (%) | AUROC |
-|---|---|---:|---:|---:|
-| L0 | AIGI-Now | 36,000 | 94.73 | 98.13 |
-| L0 | Chameleon | 26,033 | 94.87 | 99.00 |
-| L0 | SynthWildX | 1,782 | 94.37 | 99.10 |
-| L0 | AIGIBench | 212,802 | 88.21 | 95.81 |
-| L1 | GenImage | 100,000 | 97.57 | 99.22 |
-| L1 | Synthbuster | 10,000 | 99.72 | 100.00 |
-| L1 | AIGCDetectionBenchmark | 152,597 | 96.42 | 99.05 |
-| L1 | WildRF | 2,503 | 98.40 | 99.90 |
-| L2 | CommunityForensics | 51,636 | 97.09 | 99.41 |
-| L2 | DRCT-2M | 57,000 | 99.26 | 99.94 |
-| L2 | RealChain | 13,999 | 84.91 | 93.77 |
-| L2 | DailyBench-Fake | 184,588 | 86.52 | 94.53 |
-| | **Mean · L0 / L1 / L2 / Overall** | | **93.05 / 98.03 / 91.95 / 94.34** | |
+The search harness (`method/research_harness.py`) freezes an experiment identity, then runs concurrent proposal streams against a shared archive:
 
-Machine-readable results are in [`eval/results/`](eval/results/): `per_benchmark.csv`,
-`sota_matrix.csv`, and `recipes_same_backbone.csv`. Per-benchmark numbers and protocol should be
-cited together with `eval/README.md`.
+```bash
+# 1) Freeze code / data / weights / knowledge fingerprints and create a run workspace
+PYTHONPATH=method python method/research_harness.py \
+    --prepare method/configs/spec.example.json \
+    --destination /path/to/run_workspace \
+    --evaluator-config method/configs/evaluator.example.json
 
-## Running the search harness
+# 2) Launch the controller inside the workspace
+cd /path/to/run_workspace
+PYTHONPATH=. python research_harness.py --gpus 0,1,2,3,4,5
+```
 
-Single-model inference and released evaluation run from this repository as-is. The complete search
-loop (`method/research_harness.py --prepare`) additionally requires inputs that are not distributed
-with the release — knowledge cards, train/dev manifests, feature caches, raw training images, the
-DINOv3-H+ checkpoint, and evaluator/spec files. The required inputs, placeholder configs, and start
-commands are listed in [`method/README.md`](method/README.md).
+A full search also needs inputs that are not distributed with this repository (knowledge cards, train/dev manifests, feature caches, raw training images, `DINOV3_HUGE`, and a proposer endpoint). The required formats are listed in [`method/README.md`](method/README.md).
 
-## Citation
+## ⚖️ License
+
+The adapter and readout are derived from Meta's DINOv3 and require the DINOv3 backbone to run. Use of the backbone, and of anything derived from it, is subject to the [DINOv3 License](https://ai.meta.com/resources/models-and-libraries/dinov3-license/). Users must also adhere to the licenses and access terms of the training data (OpenFake) and of each evaluation benchmark.
+
+## 📍 Citation
+
+If you find ForenEvolve useful, please cite our paper:
 
 ```bibtex
-@article{li2026forenevolve,
-  title   = {ForenEvolve: Hypothesis-Driven Program Evolution
-             for AI-Generated Image Detection},
-  author  = {Li, Yifei and Wu, Jihang and Zhang, Yanran and
-             Zheng, Yu and Chen, Lei and Zhou, Jie and Lu, Jiwen},
-  journal = {arXiv preprint},
-  year    = {2026}
+@inproceedings{li2027forenevolve,
+  title={ForenEvolve: Hypothesis-Driven Program Evolution for AI-Generated Image Detection},
+  author={Li, Yifei and Wu, Jihang and Zhang, Yanran and Zheng, Yu and Chen, Lei and Zhou, Jie and Lu, Jiwen},
+  booktitle={International Conference on Learning Representations (ICLR)},
+  year={2027}
 }
 ```

@@ -1,4 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="10" fill="#1c6b62"/>
-  <path d="M20 46V18h22v7H28.5v6H39v7H28.5v8z" fill="#fbfaf6"/>
+  <rect width="64" height="64" rx="14" fill="#1c6b62"/>
+  <!-- best-so-far objective (paper Fig. 1d): a rising step curve ending at the selected detector -->
+  <polyline points="12,49 23,49 23,39 33,39 33,29 43,29 43,20 48,20"
+            fill="none" stroke="#fbfaf6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="49" cy="20" r="7" fill="#e3b257"/>
 </svg>

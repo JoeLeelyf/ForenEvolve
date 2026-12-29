@@ -552,7 +552,10 @@ class NativeCropSet(Dataset):
             # Nothing raised. The empty bundle scored nan, `xdev_joint`
             # averaged an empty list to nan, and four arms reported OK after 37
             # minutes each with the one number promotion depends on unusable.
-            if "leaf" in row.index and isinstance(row.get("leaf"), str):
+            # A non-empty `path` wins: public datasets are folders of files
+            # whose `leaf` is still the real-image group key, not an MDS leaf.
+            if not (isinstance(row.get("path"), str) and row.get("path")) and \
+                    "leaf" in row.index and isinstance(row.get("leaf"), str):
                 rec = self._reader(row["leaf"], int(row["shard"])).sample(int(row["idx"]))
                 im = Image.open(io.BytesIO(rec["image"])).convert("RGB")
             else:

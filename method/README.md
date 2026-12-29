@@ -101,6 +101,9 @@ forenevolve smoke --resume-test    # 额外测试：运行中 kill 控制器后�
 | `programs/cand_i3035_s1_0.py` | 主实验最终胜出的检测器程序（与 `model/training_program/` 同一文件） |
 | `scripts/score_one.py` | 单候选 worker 进程（控制器按 GPU 派发） |
 | `scripts/smoke.py` | 合成 CPU 端到端测试 |
+| `scripts/build_folder_dataset.py` | 从图片目录/列表构建均衡、组不相交的 train/dev manifest |
+| `scripts/extract_features.py` | 抽取冻结骨干的多视图特征缓存 |
+| `scripts/build_heldout.py` | 从 benchmark manifest 抽留出集（选择面）并抽特征 |
 | `knowledge/` | 3 条示例文献卡（展示 schema）+ 空 `source_registry.json`；真实知识库需自建 |
 | `research_harness.py` | 多槽研究流控制器（v3 主实验入口） |
 | `meta_harness.py` | 早期单流 search 入口与归档/预算工具 |
@@ -109,37 +112,72 @@ forenevolve smoke --resume-test    # 额外测试：运行中 kill 控制器后�
 | `configs/evaluator.example.json` | evaluator 配置模板（`xdev_dir` / `robustness_manifest`） |
 | `requirements.remote.txt` | 源运行环境版本快照 |
 
-## 真实运行需要的输入
+## 用自己的图片跑真实搜索
 
-`forenevolve check` 会逐项报告。`smoke` 不需要以下任何一项。
-
-| 输入 | 用途 | 形态 |
-|---|---|---|
-| spec JSON | 运行配置 | 从 `configs/` 的模板改；路径必须是绝对路径 |
-| `split_train.parquet` / `split_dev.parquet` | 训练/开发划分（spec 的 `manifest_dir`） | 列含 `leaf, shard, idx, label, generator, fmt, width, height, sha256`；train 类别均衡；train/dev 在行、组、内容哈希上都不相交 |
-| `split_{train,dev}__<backbone>[__<view>].npz` | T0/T1 用的缓存特征（spec 的 `features_dir`） | 键 `F, y, ok, leaf, generator, fmt, width, height`，与 manifest 逐行对齐 |
-| `DINOV3_HUGE` | DINOv3-H+ 骨干权重目录 | `prepare` 会对权重文件取指纹 |
-| `MDS_AIGI_ROOT` | 原始训练/开发图像 | 所有 tier 都需要：评测侧对每个候选都经同一骨干重提取 dev 与留出集（`common_eval`），T1/T2 还要重提取训练集 |
-| evaluator JSON | 留出集特征目录 `xdev_dir`（`xdev_L3-<name>__<backbone>.npz` + `L3_manifest.parquet`）与可选鲁棒性 manifest | 见 `configs/evaluator.example.json`；放在 workspace 之外，proposer 读不到 |
-| proposer 端点 | OpenAI 兼容服务（vLLM 等） | spec 的 `proposers[]`，key 从 `api_key_env` 指定的环境变量读取 |
-| `knowledge/literature/*.md`（可选） | 提案检索的文献卡 | front matter 字段见示例卡；`policy.literature=false` 时可为空 |
-| `bubblewrap`（可选） | proposer 的 `run_python` 沙箱 | 缺失时该工具拒绝执行，其余流程不受影响 |
-
-### 准备并启动
+四步，全部脚本都在 `scripts/`。下面的命令在 168 张 AIGIBench 图像上实测走通过（见文末）。
 
 ```bash
 export DINOV3_HUGE=/path/to/dinov3-vith16plus-pretrain-lvd1689m
-export MDS_AIGI_ROOT=/path/to/mds/aigi
-export PROPOSER_API_KEY=...
+export PROPOSER_API_KEY=...            # 名字由 spec.proposers[].api_key_env 决定
 
-# 1) 冻结本次实验身份并生成运行 workspace（目标目录必须为空）
-forenevolve prepare method/configs/spec.t0_minimal.json \
-    --destination /path/to/run_workspace \
-    --evaluator-config method/configs/evaluator.example.json
+# 1) 训练/开发划分：整类生成器留给 dev，真图按来源分组，均衡、内容去重、短边 >= 448
+python method/scripts/build_folder_dataset.py --list images.csv \
+    --dev-generators Imagen3,DALLE-3 --train-rows 48 --out /data/mydata
+#    images.csv 列：path,label(0 真/1 假),generator（真图写来源，如 real:coco）
+#    或 --root DIR，目录结构 DIR/0_real/<来源>/*.jpg、DIR/1_fake/<生成器>/*.jpg
 
-# 2) 在 workspace 内启动控制器（使用 workspace 中冻结的代码副本）
-forenevolve run --workspace /path/to/run_workspace --gpus 0,1
+# 2) 冻结骨干特征缓存（spec 里 dataset.views 列的每个视图都要抽）
+python method/scripts/extract_features.py --manifest-dir /data/mydata/manifests \
+    --out-dir /data/mydata/feats --views raw,scale_half,resize224 --device cuda:0
+
+# 3) 留出集（选择面）：>= 2 个集合，每个 >= 1000 行，正负样本都要有
+#    输入是 eval/scripts/build_eval_manifests.py 产出的 benchmark manifest
+python method/scripts/build_heldout.py \
+    --manifests eval_output/manifests/SynthWildX.parquet eval_output/manifests/WildRF.parquet \
+    --n 1200 --out /data/heldout --extract --device cuda:0
+echo '{"xdev_dir": "/data/heldout"}' > evaluator.json
+
+# 4) 冻结实验并启动（spec 从 configs/ 模板改：manifest_dir / features_dir / train_rows / views / proposers）
+forenevolve prepare my_spec.json --destination /runs/exp1 --evaluator-config evaluator.json
+forenevolve run --workspace /runs/exp1 --gpus 0
 ```
+
+留出集是搜索的**选择面**（每个候选都在上面打分、按它晋升），不是干净测试集；
+最终数字请用搜索从未接触的 benchmark 另算（`eval/`）。留出集目录要放在 workspace 之外，
+proposer 的文件工具读不到 workspace 外的路径，这是它的标签不被看到的原因。
+
+### 输入格式
+
+`forenevolve check` 会逐项报告。`smoke` 不需要以下任何一项。
+
+| 输入 | 用途 | 形态（上面的脚本会生成） |
+|---|---|---|
+| spec JSON | 运行配置 | 从 `configs/` 的模板改；路径必须是绝对路径 |
+| `split_train.parquet` / `split_dev.parquet` | 训练/开发划分（spec 的 `manifest_dir`） | 列 `path, leaf, shard, idx, label, generator, fmt, width, height, sha256`；train 类别均衡；train/dev 在行、组、内容哈希上都不相交 |
+| `split_{train,dev}__<backbone>[__<view>].npz` | 缓存特征（spec 的 `features_dir`） | 键 `F, y, ok, leaf, generator, fmt, width, height`，与 manifest 逐行对齐；训练行在每个视图都必须有效 |
+| 原始图像 | 评测侧对每个候选都经同一骨干重提取 dev 与留出集；T1/T2 还重提取训练集 | manifest 的 `path` 列直接指向文件；内部 MDS 分片（`leaf/shard/idx` + `MDS_AIGI_ROOT`）也仍支持 |
+| `DINOV3_HUGE` | DINOv3-H+ 骨干权重目录 | `prepare` 会对权重文件取指纹 |
+| evaluator JSON | `xdev_dir`：`L3_manifest.parquet` + `xdev_L3-<name>__<backbone>.npz`；可选 `robustness_manifest` | 由 `build_heldout.py` 生成 |
+| proposer 端点 | OpenAI 兼容服务（vLLM 等） | spec 的 `proposers[]`；启动时会核对端点确实在服务所声明的模型 |
+| `knowledge/literature/*.md`（可选） | 提案检索的文献卡 | front matter 字段见示例卡；`policy.literature=false` 时可为空 |
+| `bubblewrap`（可选） | proposer 的 `run_python` 沙箱 | 缺失时该工具拒绝执行，其余流程不受影响 |
+
+### 实测记录（168 张真实图像，单轮）
+
+AIGIBench 六个生成器（SDXL、SD3、FLUX1-dev、Midjourney 进训练；Imagen3、DALLE-3 留给 dev）
+及其配对真图，训练 48 张、dev 45 张；留出集 SynthWildX 1200 张、WildRF 1200 张。
+proposer 为本地 vLLM 上的 Qwen3.8-27B，打分在 1 张 A100 上。spec 为 1 轮 × T0/T1/T2 三个槽。
+
+| 行 | 结果 |
+|---|---|
+| `baseline_main_reference` | 打分完成，约 90 s |
+| T0 候选 | 交付预检 → 打分 → 通过全部门，进入 frontier |
+| T1 候选 | 交付预检 → 训练像素重写后重提取 → 打分 → 通过全部门 |
+| T2 候选 | proposer 写的 `adapt_loss` 签名错误，被交付预检拦下并记为 `failed`（这是预检的设计行为） |
+
+T2 路径另用一个手写的 rank-8 LoRA 程序在同一 workspace 上单独验证：LoRA 适配、
+三视图重提取、两个留出集重提取、各道门和配对门全部完成，约 90 s。
+这些数字来自 48 张训练图，**只说明流程能在真实数据上跑通，不代表检测性能**，因此这里不列。
 
 运行产物（`logs/`、`programs/cand_*.py`、SQLite 账本、会话轨迹）全部写在 workspace 内，
 不会回写本仓库；`.gitignore` 也排除了这些路径。本仓库**不包含**我们自己运行的日志、轨迹、

@@ -73,7 +73,7 @@ class OpCropSet(NativeCropSet):
             # held-out layer on an adapted backbone raised AttributeError the
             # first time it was attempted -- the mask-based re-extraction path
             # had never actually been run.
-            if "path" in row.index and not isinstance(row.get("leaf"), str):
+            if (isinstance(row.get("path"), str) and row.get("path")) or not isinstance(row.get("leaf"), str):
                 im = Image.open(str(row["path"])).convert("RGB")
             else:
                 rec = self._reader(row["leaf"], int(row["shard"])).sample(int(row["idx"]))

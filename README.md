@@ -183,7 +183,7 @@ forenevolve prepare method/configs/spec.t0_minimal.json \
 forenevolve run --workspace /path/to/run_workspace --gpus 0,1
 ```
 
-`configs/spec.t0_minimal.json` is the smallest real configuration (two T0 slots); `configs/spec.example.json` mirrors the main experiment (T2/T2/T2/T1/T1/T0). A real run needs train/dev manifests, feature caches, raw images, the backbone and a proposer endpoint; their formats are listed in [`method/README.md`](method/README.md). The literature base is optional — three example cards in `method/knowledge/` show the schema. This repository contains no logs, trajectories or candidate archives from our own runs.
+`configs/spec.t0_minimal.json` is the smallest real configuration (two T0 slots); `configs/spec.example.json` mirrors the main experiment (T2/T2/T2/T1/T1/T0). A real run needs train/dev manifests, feature caches, a held-out selection surface, the backbone and a proposer endpoint. `method/scripts/` builds the first three from your own image folders (`build_folder_dataset.py`, `extract_features.py`, `build_heldout.py`); the walkthrough, tested end to end on 168 real images with a local Qwen3.8-27B proposer, is in [`method/README.md`](method/README.md). The literature base is optional — three example cards in `method/knowledge/` show the schema. This repository contains no logs, trajectories or candidate archives from our own runs.
 
 ## ⚖️ License
 

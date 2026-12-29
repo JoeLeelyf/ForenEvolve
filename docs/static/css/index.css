@@ -431,3 +431,6 @@ pre {
 @media (max-width: 480px) {
   .chart.wide .bar-row { grid-template-columns: 8.6rem minmax(0, 1fr) 3rem; }
 }
+
+/* Hugging Face button: emoji sized to match the Font Awesome icons */
+.hf-emoji { font-size: 1.05rem; line-height: 1; }

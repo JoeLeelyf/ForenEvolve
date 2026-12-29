@@ -7,6 +7,9 @@
   <a href="docs/assets/preprint.pdf" style="margin-right: 10px;">
     <img src="https://img.shields.io/badge/ICLR-2027-1c6b62.svg">
   </a>
+  <a href="https://huggingface.co/JoeLeelyf/ForenEvolve" style="margin-right: 10px;">
+    <img src="https://img.shields.io/badge/🤗%20Hugging%20Face-ForenEvolve-ffd21e">
+  </a>
   <a href="https://modelscope.cn/models/joeleelyf/ForenEvolve" style="margin-right: 10px;">
     <img src="https://img.shields.io/badge/ModelScope-ForenEvolve-624aff">
   </a>
@@ -130,9 +133,13 @@ The lineage above shows how the final detector was reached: JPEG trials raised p
 - **Backbone**: the official [DINOv3-ViT-H+/16](https://modelscope.cn/models/facebook/dinov3-vith16plus-pretrain-lvd1689m) checkpoint, downloaded automatically from ModelScope or passed as a local directory.
 
 ### Model Weights
-Download the released adapter and readout from [ModelScope](https://modelscope.cn/models/joeleelyf/ForenEvolve) (the same files are in `model/`):
+The released adapter and readout are on [Hugging Face](https://huggingface.co/JoeLeelyf/ForenEvolve) and [ModelScope](https://modelscope.cn/models/joeleelyf/ForenEvolve). Both hosts serve the same files as `model/` (checked against `SHA256SUMS`):
 
 ```bash
+# Hugging Face
+huggingface-cli download JoeLeelyf/ForenEvolve --local-dir ForenEvolve
+
+# ModelScope
 modelscope download --model joeleelyf/ForenEvolve --local_dir ForenEvolve
 ```
 

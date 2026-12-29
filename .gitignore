@@ -1,0 +1,5 @@
+# Outputs of the eval commands in README.md, and local Python state.
+eval_output/
+__pycache__/
+*.egg-info/
+.pytest_cache/

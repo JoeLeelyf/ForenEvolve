@@ -111,6 +111,7 @@ forenevolve smoke --resume-test    # 额外测试：运行中 kill 控制器后�
 | `configs/spec.t0_minimal.json` | 最小真实 spec：2 个 T0 槽 × 5 轮、3 个视图，不训练 LoRA、不改训练像素 |
 | `configs/evaluator.example.json` | evaluator 配置模板（`xdev_dir` / `robustness_manifest`） |
 | `requirements.remote.txt` | 源运行环境版本快照 |
+| `tests/` | 单元测试：只用夹具数据，CPU 即可；沙箱相关测试需要 `bubblewrap`。`pip install -e "method[dev]"` 后在 `method/` 下运行 `python -m pytest tests -q` |
 
 ## 用自己的图片跑真实搜索
 
@@ -182,3 +183,7 @@ T2 路径另用一个手写的 rank-8 LoRA 程序在同一 workspace 上单独�
 运行产物（`logs/`、`programs/cand_*.py`、SQLite 账本、会话轨迹）全部写在 workspace 内，
 不会回写本仓库；`.gitignore` 也排除了这些路径。本仓库**不包含**我们自己运行的日志、轨迹、
 候选归档或观察记录，只包含代码、模板、示例知识卡与主实验最终胜出的程序。
+
+## 许可
+
+本仓库代码以 [Apache License 2.0](../LICENSE) 发布。DINOv3 骨干及由其派生的适配器与读出头受 [DINOv3 License](https://ai.meta.com/resources/models-and-libraries/dinov3-license/) 约束；训练数据（OpenFake）与各评测 benchmark 请遵守各自的许可与访问条款。

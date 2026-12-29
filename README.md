@@ -167,6 +167,13 @@ forenevolve smoke     # CPU end-to-end run on a synthetic fixture, ~3 min
 
 `smoke` needs no GPU, LLM endpoint, weights or dataset. It runs the real controller for two rounds over T0/T1/T2 slots — proposal, delivery preflight, worker scoring, deterministic refit, label-permutation and batch-invariance gates, the paired gate against the reference, and the archive/frontier — with only the backbone (a tiny CPU module), the proposer (scripted programs) and the data (random images) replaced. A pass shows the orchestration works on your machine; its numbers have no scientific meaning. Add `--resume-test` to also kill and resume the controller mid-run.
 
+Unit tests cover the research ledger and scheduler, delivery and recovery, tier contracts, the source registry and the proposer sandbox. They use fixtures only and run on CPU; the sandbox tests need [bubblewrap](https://github.com/containers/bubblewrap).
+
+```bash
+pip install -e "method[dev]"
+cd method && python -m pytest tests -q
+```
+
 A real search freezes an experiment identity, then runs concurrent proposal streams against a shared archive:
 
 ```bash
@@ -187,7 +194,7 @@ forenevolve run --workspace /path/to/run_workspace --gpus 0,1
 
 ## ⚖️ License
 
-The adapter and readout are derived from Meta's DINOv3 and require the DINOv3 backbone to run. Use of the backbone, and of anything derived from it, is subject to the [DINOv3 License](https://ai.meta.com/resources/models-and-libraries/dinov3-license/). Users must also adhere to the licenses and access terms of the training data (OpenFake) and of each evaluation benchmark.
+The code in this repository is released under the [Apache License 2.0](LICENSE). The adapter and readout are derived from Meta's DINOv3 and require the DINOv3 backbone to run. Use of the backbone, and of anything derived from it, is subject to the [DINOv3 License](https://ai.meta.com/resources/models-and-libraries/dinov3-license/). Users must also adhere to the licenses and access terms of the training data (OpenFake) and of each evaluation benchmark.
 
 ## 📍 Citation
 

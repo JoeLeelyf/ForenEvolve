@@ -1,6 +1,7 @@
 # Anything a run produces stays out of the repository.
 logs/
-data/
+/data/*
+!/data/openfake20k/
 cache/
 .runtime/
 .public/
@@ -13,6 +14,7 @@ programs/cand_*.py
 !programs/cand_i3035_s1_0.py
 *.npz
 *.parquet
+!/data/openfake20k/*.parquet
 *.safetensors
 *.pt
 *.log

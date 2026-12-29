@@ -104,6 +104,9 @@ forenevolve smoke --resume-test    # 额外测试：运行中 kill 控制器后�
 | `scripts/build_folder_dataset.py` | 从图片目录/列表构建均衡、组不相交的 train/dev manifest |
 | `scripts/extract_features.py` | 抽取冻结骨干的多视图特征缓存 |
 | `scripts/build_heldout.py` | 从 benchmark manifest 抽留出集（选择面）并抽特征 |
+| `scripts/retrain_release.py` | 按搜索时的方式重训最终程序（LoRA 适配 + 三视图读出 + 训练集阈值），输出与 `model/` 同格式的 adapter 和 `head.json`；`--adapter model/adapter` 只重拟合读出头 |
+| `scripts/fetch_openfake20k.py` | 按 SHA-256 从公开 OpenFake 的 parquet 文件重建 OpenFake-20K（可断点续跑，写覆盖率报告） |
+| `data/openfake20k/` | OpenFake-20K 的身份清单：训练 20,000 行、dev 4,686 行，只有哈希与元数据，不含图片 |
 | `knowledge/` | 3 条示例文献卡（展示 schema）+ 空 `source_registry.json`；真实知识库需自建 |
 | `research_harness.py` | 多槽研究流控制器（v3 主实验入口） |
 | `meta_harness.py` | 早期单流 search 入口与归档/预算工具 |
@@ -183,6 +186,22 @@ T2 路径另用一个手写的 rank-8 LoRA 程序在同一 workspace 上单独�
 运行产物（`logs/`、`programs/cand_*.py`、SQLite 账本、会话轨迹）全部写在 workspace 内，
 不会回写本仓库；`.gitignore` 也排除了这些路径。本仓库**不包含**我们自己运行的日志、轨迹、
 候选归档或观察记录，只包含代码、模板、示例知识卡与主实验最终胜出的程序。
+
+## 重训发布的检测器
+
+```bash
+python method/scripts/fetch_openfake20k.py --hf-dir /data/openfake_hf --out /data/openfake20k --allow-partial
+python method/scripts/retrain_release.py --data /data/openfake20k --out runs/retrain --gpu 0 --allow-partial
+python model/inference.py --adapter runs/retrain/adapter --head runs/retrain/head.json img.jpg
+```
+
+`retrain_release.py` 走的就是搜索给这个程序打分时的路径（`harness.t2.adapt_backbone` → 合并 adapter → 训练集经
+`train_image_op` 重提取、dev 不经 → 程序自己的 `fit` → 训练集上取阈值），种子默认 0，与搜索一致。
+`report.json` 对照发布的权重与参考 dev 数字（AUROC 0.9965 / bACC 0.9701 / 阈值 −0.6158）。
+
+限制：OpenFake v2 修复删掉了 nano-banana 生成器，我们的训练集里有 101 张已不在公开数据中，两个脚本都要加
+`--allow-partial`；adapter 在 bf16 下训练，换硬件后接近但不会逐位相同。两个脚本在 168 张真实图像上跑通过
+（48 张训练图只验证流程），按哈希从公开文件重建这一步我们没有完整跑过。这里不复现搜索过程本身。
 
 ## 许可
 

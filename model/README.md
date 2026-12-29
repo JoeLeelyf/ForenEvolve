@@ -1,5 +1,7 @@
 ---
-license: Apache License 2.0
+license: other
+license_name: dinov3-license
+license_link: https://ai.meta.com/resources/models-and-libraries/dinov3-license/
 tasks:
 - image-classification
 frameworks:
@@ -44,7 +46,7 @@ Each image prints one JSON line: `score` (higher = more likely AI-generated), `t
 | `head.json` | Linear readout (`w` 1280-d, `b`) and the frozen decision threshold. **Produces the results below.** |
 | `head_search_archive.json` | The readout as archived during the search. Same ranking (score correlation 1.000000), threshold −0.5957. |
 | `inference.py` | Self-contained inference (`transformers` + `peft`), preprocessing identical to our evaluation |
-| `training_program/cand_i3035_s1_0.py` | The searched program, for reference. It documents the training recipe but imports the ForenEvolve harness and does not run on its own. |
+| `training_program/cand_i3035_s1_0.py` | The searched program, for reference. It imports the ForenEvolve harness; to retrain this detector, run `method/scripts/retrain_release.py` in the [GitHub repository](https://github.com/JoeLeelyf/ForenEvolve). |
 | `SHA256SUMS` | Checksums of every file above |
 
 ## How an image is scored

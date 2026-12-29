@@ -155,6 +155,22 @@ python eval/scripts/eval_released.py \
 
 The evaluator writes per-benchmark `n / coverage / threshold / AUROC / bACC / accuracy` to CSV and a macro-averaged JSON next to it. It uses the same preprocessing and scoring path as `model/inference.py`; omit `--benchmark` to run all manifests, or add `--limit N` for a quick smoke test.
 
+### Retraining the Released Detector
+
+`method/scripts/retrain_release.py` trains the selected program (`cand_i3035_s1_0`) the way the search trained it — rank-8 LoRA on DINOv3-H+ with the program's own image operation and loss, then the three-view logistic readout and the training-set threshold — and writes an adapter and `head.json` in the format of `model/`, so `model/inference.py --adapter … --head …` and `eval/scripts/eval_released.py` use it directly. One adaptation over 20,000 images takes roughly 15–30 minutes on one A100.
+
+The training data is OpenFake-20K: 20,000 training and 4,686 dev images from [OpenFake](https://huggingface.co/datasets/ComplexDataLab/OpenFake). `method/data/openfake20k/` lists them by SHA-256 (no images), and `method/scripts/fetch_openfake20k.py` rebuilds them from a local copy of the public parquet files:
+
+```bash
+export DINOV3_HUGE=/path/to/dinov3-vith16plus-pretrain-lvd1689m
+python method/scripts/fetch_openfake20k.py --hf-dir /data/openfake_hf --out /data/openfake20k
+python method/scripts/retrain_release.py --data /data/openfake20k --out runs/retrain --gpu 0
+# Refit only the readout on the released adapter (minutes): checks your data against ours
+python method/scripts/retrain_release.py --data /data/openfake20k --out runs/refit --adapter model/adapter
+```
+
+`runs/*/report.json` compares the result with the released files and with the reference dev metrics (AUROC 0.9965, bACC 0.9701, threshold −0.6158). Two limits apply. We built OpenFake-20K before OpenFake's v2 repair, which removed the nano-banana generator; 101 training images are therefore no longer public, and a rebuild needs `--allow-partial` on both scripts. And adaptation runs in bf16 on GPU kernels, so a retrained adapter is close to, not bit-identical with, the released one. The content-hash rebuild from the public files has not been run end to end by us; both scripts were tested on a small set of real images and on synthetic fixtures. The search that selected this program is not reproduced here — `method/` provides the harness and settings to run a new search.
+
 ### Program Search
 
 Install the search harness (editable: `prepare` copies and fingerprints the source tree into each run workspace):

@@ -1,0 +1,69 @@
+{
+  "version": "research-v3",
+  "run_name": "forenevolve_t0_minimal",
+  "seed": 0,
+  "dataset": {
+    "manifest_dir": "/path/to/openfake20k/manifests",
+    "features_dir": "/path/to/openfake20k/feats",
+    "backbone": "dinov3_h16",
+    "train_rows": 20000,
+    "views": [
+      "raw",
+      "scale_half",
+      "resize224"
+    ]
+  },
+  "proposers": [
+    {
+      "base_url": "http://127.0.0.1:8000/v1",
+      "model": "Qwen3.8-27B",
+      "api_key_env": "PROPOSER_API_KEY",
+      "api_style": "vllm",
+      "context_window": 131072
+    }
+  ],
+  "slots": [
+    "T0",
+    "T0"
+  ],
+  "policy": {
+    "literature": true,
+    "sources": false,
+    "history": true,
+    "research": true,
+    "observations": true,
+    "visible_dev": true
+  },
+  "feedback": "aggregate",
+  "capabilities": {
+    "image_op": false,
+    "synth": false,
+    "adapt": false,
+    "head": true
+  },
+  "budget": {
+    "rounds": 5,
+    "parallel": 2,
+    "queue_limit": 4,
+    "candidate_seconds": 900,
+    "worker_seconds": 20000,
+    "completion_tokens": 600000,
+    "session_tokens": 40000,
+    "explore_turns": 14,
+    "research_turns": 18,
+    "explore_seconds": 2400,
+    "research_seconds": 3000
+  },
+  "research": {
+    "strategy": "global_local",
+    "max_depth": 2,
+    "failure_limit": 2,
+    "explore_slots": [
+      0
+    ],
+    "unretrieved_quota": 0
+  },
+  "evaluation": {
+    "excluded_collections": []
+  }
+}

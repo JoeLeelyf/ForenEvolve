@@ -1,0 +1,21 @@
+# Anything a run produces stays out of the repository.
+logs/
+data/
+cache/
+.runtime/
+.public/
+.scratch/
+eval_output/
+knowledge/observations/
+knowledge/credit.json
+knowledge/credit.json.lock
+programs/cand_*.py
+!programs/cand_i3035_s1_0.py
+*.npz
+*.parquet
+*.safetensors
+*.pt
+*.log
+*.jsonl
+__pycache__/
+*.egg-info/

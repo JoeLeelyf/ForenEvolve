@@ -157,21 +157,33 @@ The evaluator writes per-benchmark `n / coverage / threshold / AUROC / bACC / ac
 
 ### Program Search
 
-The search harness (`method/research_harness.py`) freezes an experiment identity, then runs concurrent proposal streams against a shared archive:
+Install the search harness (editable: `prepare` copies and fingerprints the source tree into each run workspace):
 
 ```bash
-# 1) Freeze code / data / weights / knowledge fingerprints and create a run workspace
-PYTHONPATH=method python method/research_harness.py \
-    --prepare method/configs/spec.example.json \
+pip install -e method
+forenevolve check     # dependencies, module imports, and which real-run inputs are missing
+forenevolve smoke     # CPU end-to-end run on a synthetic fixture, ~3 min
+```
+
+`smoke` needs no GPU, LLM endpoint, weights or dataset. It runs the real controller for two rounds over T0/T1/T2 slots — proposal, delivery preflight, worker scoring, deterministic refit, label-permutation and batch-invariance gates, the paired gate against the reference, and the archive/frontier — with only the backbone (a tiny CPU module), the proposer (scripted programs) and the data (random images) replaced. A pass shows the orchestration works on your machine; its numbers have no scientific meaning. Add `--resume-test` to also kill and resume the controller mid-run.
+
+A real search freezes an experiment identity, then runs concurrent proposal streams against a shared archive:
+
+```bash
+export DINOV3_HUGE=/path/to/dinov3-vith16plus-pretrain-lvd1689m
+export MDS_AIGI_ROOT=/path/to/training/images
+export PROPOSER_API_KEY=...
+
+# 1) Freeze code / data / weights / knowledge fingerprints into a new run workspace
+forenevolve prepare method/configs/spec.t0_minimal.json \
     --destination /path/to/run_workspace \
     --evaluator-config method/configs/evaluator.example.json
 
-# 2) Launch the controller inside the workspace
-cd /path/to/run_workspace
-PYTHONPATH=. python research_harness.py --gpus 0,1,2,3,4,5
+# 2) Launch the controller from the workspace's frozen copy of the code
+forenevolve run --workspace /path/to/run_workspace --gpus 0,1
 ```
 
-A full search also needs inputs that are not distributed with this repository (knowledge cards, train/dev manifests, feature caches, raw training images, `DINOV3_HUGE`, and a proposer endpoint). The required formats are listed in [`method/README.md`](method/README.md).
+`configs/spec.t0_minimal.json` is the smallest real configuration (two T0 slots); `configs/spec.example.json` mirrors the main experiment (T2/T2/T2/T1/T1/T0). A real run needs train/dev manifests, feature caches, raw images, the backbone and a proposer endpoint; their formats are listed in [`method/README.md`](method/README.md). The literature base is optional — three example cards in `method/knowledge/` show the schema. This repository contains no logs, trajectories or candidate archives from our own runs.
 
 ## ⚖️ License
 

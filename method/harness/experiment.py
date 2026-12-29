@@ -343,7 +343,11 @@ def prepare_workspace(source, destination, spec, evaluator_config=None):
             active.append(e.id)
     knowledge_files = {str(p.relative_to(source / "knowledge")): file_digest(p)
                        for p in (source / "knowledge/literature").glob("*.md") if p.stem in active}
-    registry = json.loads((source / "knowledge/source_registry.json").read_text())
+    # The literature base and source registry are optional inputs: a public
+    # checkout ships neither, and an absent registry is the empty registry.
+    registry_path = source / "knowledge/source_registry.json"
+    registry = (json.loads(registry_path.read_text()) if registry_path.is_file()
+                else {"schema": 1, "repositories": []})
     registry["repositories"] = [r for r in registry.get("repositories", [])
                                  if policy["sources"] and "unigendet" not in json.dumps(r).lower()]
     identity = {"spec": spec, "release": release, "dataset": data, "weights": weights,
@@ -361,6 +365,8 @@ def prepare_workspace(source, destination, spec, evaluator_config=None):
         raise ValueError("destination must be empty or a matching prepared experiment")
     dest.mkdir(parents=True, exist_ok=True)
     for name in ("harness", "proposer", "scripts"):
+        if not (source / name).is_dir():
+            continue
         shutil.copytree(source / name, dest / name, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     for name in ("research_harness.py", "meta_harness.py", "env.sh"):
         if (source/name).exists():
@@ -425,7 +431,8 @@ def prepare_workspace(source, destination, spec, evaluator_config=None):
     runtime_files = {str(p.relative_to(dest)): file_digest(p)
                      for folder in ("harness", "proposer", "scripts", ".public")
                      for p in (dest / folder).rglob("*.py")}
-    runtime_files.update({name: file_digest(dest / name) for name in ("research_harness.py", "meta_harness.py", "env.sh")})
+    runtime_files.update({name: file_digest(dest / name) for name in ("research_harness.py", "meta_harness.py", "env.sh")
+                          if (dest / name).is_file()})
     runtime_files.update({"programs/" + name: file_digest(dest / "programs" / name) for name in PUBLIC_PROGRAMS})
     result = {"experiment_id": experiment_id, "runtime_files": runtime_files, **identity}
     atomic_json(manifest_path, result)

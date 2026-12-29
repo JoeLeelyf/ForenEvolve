@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forenevolve"
+version = "0.1.0"
+description = "Hypothesis-driven program evolution for AI-generated image detection (search harness)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "torch>=2.1",
+    "torchvision",
+    "transformers>=4.56",
+    "peft>=0.17",
+    "openai>=1.40",
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "pyarrow",
+    "scikit-learn",
+    "scipy",
+    "pillow",
+    "zstandard",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+# vae_rec view (SD2.1 VAE reconstruction) and the VAE pseudo-fake generator
+vae = ["diffusers>=0.30"]
+dev = ["pytest"]
+
+[project.scripts]
+forenevolve = "forenevolve:main"
+
+[tool.setuptools]
+# Only the CLI module is installed. harness/, proposer/, programs/ and scripts/
+# are resolved from this source tree, because prepare_workspace copies them
+# into each experiment workspace and fingerprints them there. Install with
+# `pip install -e method` (editable), not as a wheel.
+py-modules = ["forenevolve"]
+packages = []

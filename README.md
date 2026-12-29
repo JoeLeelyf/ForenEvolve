@@ -16,12 +16,34 @@
 </p>
 
 <p align="center">
-  Yifei Li, Jihang Wu, Yanran Zhang, Yu Zheng, Lei Chen, Jie Zhou, Jiwen Lu<br>
-  Department of Automation, Tsinghua University<br>
+  Yifei Li<sup>1</sup>, Jihang Wu<sup>1</sup>, Yanran Zhang<sup>1</sup>, Yu Zheng<sup>1,2</sup>, Lei Chen<sup>1</sup>, Jie Zhou<sup>1</sup>, Jiwen Lu<sup>1</sup><br>
+  <sup>1</sup>Department of Automation, Tsinghua University<br>
+  <sup>2</sup>Beijing Tsinghua Institute for Frontier Interdisciplinary Innovation<br>
   <b>Accepted at ICLR 2027</b>
 </p>
 
 > **Abstract:** Developing an AI-generated image detector involves coupled choices: which forensic cues to extract, how to preserve them under image processing, and how to adapt pretrained features without overfitting to known generators. Because these choices interact, a revision's value becomes clear only after testing across image sources and processing conditions, so automation requires feedback that shows where a revision helps or fails and a record that carries this evidence forward. We introduce **ForenEvolve**, an agentic framework for hypothesis-driven evolution of detector programs. Its search space spans three nested capability tiers: frozen forensic feature views and readouts, training-image transformations, and low-rank backbone adaptation with programmable losses. Before each experiment, a language-model agent records a hypothesis and predicted outcome; the revision is then measured across image sources and processed copies of the same images, with controlled revisions compared against their parents. Persistent experimental lineages link each outcome to its prediction, so later revisions build on accumulated evidence. The discovered detector reaches 94.34% mean balanced accuracy across 12 public benchmarks, exceeding the strongest published detector by 9.12 percentage points; it ranks first on nine, including all four excluded from search, where it reduces mean balanced error by 55% relative to the best published result. With the same backbone and training data, it exceeds standard adaptation by 4.14 points overall and outperforms three transplanted state-of-the-art recipes on every benchmark.
+
+## 💡 Key Insights
+
+### 1. Detector design is a stack of programmable layers
+Forensic cues, augmentation, adaptation and readout are not separate tricks. Each is a layer that one detector program declares, and every layer can be edited and tested on its own:
+
+| | Layer | What it decides | Examples | Tier |
+|:-:|---|---|---|:-:|
+| ① | **Forensic views** | which signal reaches the backbone | raw · half-scale · resize224 · high-pass · residual · log-DCT | T0 |
+| ② | **Training data** | what traces the model learns from | `train_image_op`: JPEG, resampling, blur; synthesis plans | T1 |
+| ③ | **Backbone adaptation** | how the representation changes | LoRA config + `adapt_loss`: BCE, patch geometry, margins | T2 |
+| ④ | **Readout** | how features become one score | view fusion · linear / MLP head · score transform · threshold | T0 |
+
+The layers are nested by cost, so cheap experiments keep running while costly ones train, and higher layers reuse components found below them. **The layers only pay off together:** with 30 proposals, opening training-image edits on top of frozen views barely moves the objective (ΔJ 0.0199 → 0.0202), but once the backbone can adapt, the same edits shape what it learns (ΔJ **0.0696**, 3.4×).
+
+### 2. A pre-registered agent finds designs that human recipes miss
+Before each experiment the agent writes down what it expects: **Predict** (research card) → **Control** (change one component against a measured parent) → **Measure** (per image source and per processed copy) → **Carry forward** (the lineage keeps the question open while it improves). Comparing prediction with outcome tells the agent where to search next.
+
+- **It matters where search never looked.** Under the same 240-experiment budget, removing the hypothesis protocol costs **3.86 points** on the four search-excluded benchmarks; OpenEvolve and ShinkaEvolve fall short by a similar margin.
+- **It is not a known recipe retuned.** The final detector combines a resampling schedule from one experimental lineage with a patch-variance-floor loss measured in another, and beats the human-designed recipes of Effort, SAFE and DDA, rebuilt on the same backbone and data, on every benchmark.
+- **It transfers.** Reused *without any search*, the discovered recipe lifts other backbones over standard BCE training: DINOv3-L 85.36 → **89.70**, DINOv2-L 80.34 → **84.17**, CLIP-L 77.24 → **82.92** (overall bACC).
 
 ## 🌟 Introduction
 

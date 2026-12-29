@@ -1,502 +1,616 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ForenEvolve · Hypothesis-Driven Program Evolution for AI-Generated Image Detection</title>
-<meta name="description" content="ForenEvolve (ICLR 2027) is an agentic framework that evolves AI-generated image detector programs through registered, hypothesis-driven experiments. 94.34% mean balanced accuracy across 12 public benchmarks.">
-<meta property="og:title" content="ForenEvolve: Hypothesis-Driven Program Evolution for AI-Generated Image Detection (ICLR 2027)">
-<meta property="og:description" content="Accepted at ICLR 2027. An agentic framework that evolves AI-generated image detector programs through registered, hypothesis-driven experiments.">
-<meta property="og:type" content="website">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  *, *::before, *::after { box-sizing: border-box; }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ForenEvolve (ICLR 2027): an agent evolves AI-generated image detectors layer by layer, through registered, hypothesis-driven experiments.">
+  <meta property="og:title" content="ForenEvolve (ICLR 2027)">
+  <meta property="og:description" content="Hypothesis-Driven Program Evolution for AI-Generated Image Detection.">
+  <meta property="og:url" content="https://joeleelyf.github.io/ForenEvolve/">
+  <meta name="keywords" content="AI-generated image detection;image forensics;program search;agent;LLM;DINOv3;LoRA">
+  <title>ForenEvolve: Hypothesis-Driven Program Evolution for AI-Generated Image Detection</title>
 
-  :root {
-    --bg: #fbfaf6;
-    --surface: #ffffff;
-    --ink: #17191c;
-    --ink-2: #3d434a;
-    --muted: #666d75;
-    --rule: #ded9cd;
-    --rule-strong: #c4bdaa;
-    --accent: #1c6b62;
-    --accent-ink: #124e47;
-    --accent-wash: #e9f1ef;
-    --page: 1080px;
-    --prose: 68ch;
-    --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
-    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  }
-
-  html { scroll-behavior: smooth; }
-  html { scroll-padding-top: 72px; }
-
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--sans);
-    font-size: 1rem;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-
-  a { color: var(--accent-ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  a:hover { color: var(--accent); }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-  .wrap { max-width: var(--page); margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem); }
-
-  .skip {
-    position: absolute; left: -999px; top: 0; z-index: 20;
-    background: var(--ink); color: var(--bg); padding: .6rem 1rem;
-  }
-  .skip:focus { left: 1rem; top: 1rem; }
-
-  /* ---------- top bar ---------- */
-  .top {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(251, 250, 246, .93);
-    -webkit-backdrop-filter: saturate(1.2) blur(8px);
-    backdrop-filter: saturate(1.2) blur(8px);
-    border-bottom: 1px solid var(--rule);
-  }
-  .top-inner {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 1rem; min-height: 56px;
-  }
-  .brand {
-    font-family: var(--serif); font-weight: 600; font-size: 1.18rem;
-    letter-spacing: -.01em; text-decoration: none; color: var(--ink);
-  }
-  .nav { display: flex; flex-wrap: wrap; gap: clamp(.75rem, 2vw, 1.5rem); font-size: .86rem; }
-  .nav a { text-decoration: none; color: var(--ink-2); }
-  .nav a:hover { color: var(--accent); }
-
-  /* ---------- hero ---------- */
-  .hero { padding: clamp(2.6rem, 6vw, 4.6rem) 0 clamp(1.4rem, 3vw, 2.4rem); max-width: 980px; }
-  .kicker {
-    font-family: var(--mono); font-size: .74rem; font-weight: 500;
-    letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
-    margin: 0 0 1.1rem;
-  }
-  h1 {
-    font-family: var(--serif); font-weight: 500;
-    font-size: clamp(2.1rem, 4.6vw, 3.45rem);
-    line-height: 1.06; letter-spacing: -.015em;
-    margin: 0 0 1.15rem;
-  }
-  .authors { font-size: 1.05rem; margin: 0 0 .3rem; color: var(--ink); }
-  .affil { font-size: .97rem; color: var(--muted); margin: 0 0 1.5rem; }
-
-  .links { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; margin: 0; padding: 0; }
-  .btn {
-    display: inline-flex; align-items: center; gap: .45rem;
-    min-height: 44px; padding: .55rem 1rem;
-    border: 1px solid var(--rule-strong); border-radius: 2px;
-    background: var(--surface); color: var(--ink);
-    font-size: .92rem; font-weight: 500; text-decoration: none;
-    transition: background .12s ease, border-color .12s ease, transform .12s ease;
-  }
-  .btn:hover { border-color: var(--accent); color: var(--accent-ink); }
-  .btn:active { transform: translateY(1px); }
-  .btn--primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
-  .btn--primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--bg); }
-
-  /* ---------- sections ---------- */
-  .section { padding: clamp(2.4rem, 5vw, 3.8rem) 0; border-top: 1px solid var(--rule); }
-  .sec-grid {
-    display: grid; grid-template-columns: 150px minmax(0, 1fr);
-    gap: clamp(1rem, 4vw, 3rem);
-  }
-  .sec-label {
-    font-family: var(--mono); font-size: .76rem; font-weight: 500;
-    letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
-    margin: .4rem 0 0;
-  }
-  .prose { max-width: var(--prose); }
-  .prose p { margin: 0 0 1rem; }
-  .prose p:last-child { margin-bottom: 0; }
-
-  .subhead {
-    font-family: var(--serif); font-weight: 500; font-size: 1.32rem;
-    letter-spacing: -.005em; line-height: 1.25; margin: 2.2rem 0 .8rem;
-  }
-
-  /* ---------- figures ---------- */
-  figure { margin: 0; }
-  .figure img {
-    display: block; width: 100%; height: auto;
-    background: var(--surface); border: 1px solid var(--rule);
-  }
-  figcaption {
-    margin-top: .7rem; max-width: var(--prose);
-    font-size: .88rem; line-height: 1.55; color: var(--muted);
-  }
-  figcaption b { color: var(--ink-2); font-weight: 600; }
-
-  /* ---------- headline numbers ---------- */
-  .stats {
-    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
-    border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule);
-    margin-top: .6rem;
-  }
-  .stat { padding: 1.1rem 1rem 1.2rem; border-left: 1px solid var(--rule); }
-  .stat:first-child { border-left: 0; padding-left: 0; }
-  .stat b {
-    display: block; font-family: var(--mono); font-weight: 500;
-    font-size: clamp(1.45rem, 2.5vw, 2rem); letter-spacing: -.035em;
-    line-height: 1.1; font-variant-numeric: tabular-nums;
-  }
-  .stat span { display: block; margin-top: .4rem; font-size: .82rem; line-height: 1.45; color: var(--muted); }
-
-  /* ---------- research card (signature) ---------- */
-  .research-card {
-    margin-top: 1.8rem; max-width: var(--prose);
-    background: var(--surface); border: 1px solid var(--rule-strong);
-    border-left: 3px solid var(--accent);
-  }
-  .rc-head {
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1rem;
-    padding: .65rem 1rem; border-bottom: 1px solid var(--rule);
-    font-family: var(--mono); font-size: .72rem; letter-spacing: .09em;
-    text-transform: uppercase; color: var(--accent);
-  }
-  .rc-body { padding: .95rem 1rem 1.05rem; }
-  .rc-q { margin: 0 0 .9rem; font-size: .95rem; color: var(--ink-2); }
-  .rc-body figcaption { margin-top: .8rem; }
-
-  /* ---------- tables ---------- */
-  .tbl { width: 100%; border-collapse: collapse; font-size: .93rem; }
-  .tbl th, .tbl td { padding: .45rem .55rem; border-bottom: 1px solid var(--rule); text-align: right; }
-  .tbl th:first-child, .tbl td:first-child { text-align: left; }
-  .tbl thead th {
-    font-family: var(--mono); font-weight: 500; font-size: .72rem;
-    letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
-    border-bottom: 1px solid var(--rule-strong);
-  }
-  .tbl .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-  .tbl tr.group th {
-    text-align: left; padding-top: 1rem; padding-bottom: .3rem;
-    border-bottom: 1px solid var(--rule-strong);
-    font-family: var(--mono); font-weight: 500; font-size: .72rem;
-    letter-spacing: .09em; text-transform: uppercase; color: var(--accent);
-    background: var(--accent-wash);
-  }
-  .tbl tr.group th span { color: var(--ink); margin-right: .5rem; }
-  .tbl tr.mean th, .tbl tr.mean td { font-weight: 600; }
-  .tbl tr.total th, .tbl tr.total td { border-top: 1px solid var(--rule-strong); border-bottom: 0; font-weight: 600; }
-  .table-scroll { overflow-x: auto; }
-
-  /* ---------- released assets ---------- */
-  .assets { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule-strong); }
-  .assets li {
-    display: grid; grid-template-columns: 110px minmax(0, 1fr) auto;
-    gap: 1rem 1.5rem; align-items: start;
-    padding: .95rem 0; border-bottom: 1px solid var(--rule);
-  }
-  .asset-path { font-family: var(--mono); font-size: .92rem; font-weight: 500; color: var(--accent-ink); padding-top: .1rem; }
-  .assets p { margin: 0; font-size: .95rem; color: var(--ink-2); }
-  .asset-link { font-size: .9rem; white-space: nowrap; }
-
-  /* ---------- bibtex ---------- */
-  .bib { position: relative; max-width: var(--prose); }
-  .bib pre {
-    margin: 0; padding: 1rem 1.1rem; overflow-x: auto;
-    background: var(--surface); border: 1px solid var(--rule);
-    font-family: var(--mono); font-size: .82rem; line-height: 1.6; color: var(--ink);
-  }
-  .copy {
-    position: absolute; top: .55rem; right: .55rem;
-    font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase;
-    min-height: 32px; padding: .25rem .6rem;
-    background: var(--bg); border: 1px solid var(--rule-strong); border-radius: 2px;
-    color: var(--ink-2); cursor: pointer;
-  }
-  .copy:hover { border-color: var(--accent); color: var(--accent-ink); }
-  .copy:active { transform: translateY(1px); }
-
-  /* ---------- footer ---------- */
-  .foot { border-top: 1px solid var(--rule); padding: 1.4rem 0 2.2rem; }
-  .foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; font-size: .86rem; color: var(--muted); }
-  .foot p { margin: 0; }
-  .foot a { color: var(--muted); }
-
-  /* ---------- responsive ---------- */
-  @media (max-width: 860px) {
-    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .stat { border-left: 1px solid var(--rule); padding-left: 1rem; }
-    .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
-    .stat:nth-child(n+3) { border-top: 1px solid var(--rule); }
-  }
-  @media (max-width: 760px) {
-    .sec-grid { grid-template-columns: 1fr; gap: .6rem; }
-    .sec-label { margin-top: 0; }
-    .assets li { grid-template-columns: 1fr; gap: .25rem; }
-  }
-  @media (max-width: 640px) {
-    .nav { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { transition: none !important; animation: none !important; }
-  }
-</style>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script defer src="static/js/fontawesome.all.min.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
 
-<header class="top">
-  <div class="wrap top-inner">
-    <a class="brand" href="#top">ForenEvolve</a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#abstract">Abstract</a>
-      <a href="#method">Method</a>
-      <a href="#results">Results</a>
-      <a href="#release">Release</a>
-      <a href="#citation">Citation</a>
-    </nav>
-  </div>
-</header>
+  <!-- Hero / Title -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">
+              <b style="color: #1c6b62;">Foren</b><b style="color: #53799c;">Evolve</b>
+            </h1>
+            <h2 class="subtitle is-3 publication-subtitle">
+              <b style="color: #1c6b62;">H</b>ypothesis-Driven Program <b style="color: #1c6b62;">E</b>volution
+              for AI-Generated Image Detection
+            </h2>
+            <p class="publication-venue">ICLR 2027</p>
 
-<main id="main">
-
-  <div class="wrap">
-    <section class="hero" id="top">
-      <p class="kicker">Accepted at ICLR 2027</p>
-      <h1>ForenEvolve: Hypothesis-Driven Program Evolution for AI-Generated Image Detection</h1>
-      <p class="authors">Yifei Li, Jihang Wu, Yanran Zhang, Yu Zheng, Lei Chen, Jie Zhou, Jiwen Lu</p>
-      <p class="affil">Department of Automation, Tsinghua University</p>
-      <ul class="links">
-        <li><a class="btn btn--primary" href="assets/preprint.pdf">Paper <span aria-hidden="true">→</span></a></li>
-        <li><a class="btn" href="https://github.com/JoeLeelyf/ForenEvolve">Code <span aria-hidden="true">→</span></a></li>
-        <li><a class="btn" href="https://modelscope.cn/models/joeleelyf/ForenEvolve">Model <span aria-hidden="true">→</span></a></li>
-        <li><a class="btn" href="https://github.com/JoeLeelyf/ForenEvolve/tree/main/eval">Evaluation <span aria-hidden="true">→</span></a></li>
-      </ul>
-    </section>
-
-    <figure class="figure">
-      <img src="assets/teaser.png" width="2200" height="1357"
-           alt="Figure 1: ForenEvolve automates detector development. (a) Manual AIGI detector development loops over forensic cues, representations and data curation. (b) ForenEvolve runs a hypothesis-driven evolution loop around a search controller. (c) Detection performance on 12 benchmarks. (d) Search across five backbones.">
-      <figcaption>
-        <b>ForenEvolve automates detector development.</b>
-        (a–b) Manual versus evidence-guided development.
-        (c) Pooled bACC on the 12 benchmarks of Table 1 (*: below the 50–100 range).
-        (d) Best-so-far objective for five backbones; labels give relative gains over each initial objective.
-      </figcaption>
-    </figure>
-  </div>
-
-  <section class="section" id="abstract">
-    <div class="wrap sec-grid">
-      <h2 class="sec-label">Abstract</h2>
-      <div class="prose">
-        <p>Developing an AI-generated image detector involves coupled choices: which forensic cues to extract, how to preserve them under image processing, and how to adapt pretrained features without overfitting to known generators. Because these choices interact, a revision’s value becomes clear only after testing across image sources and processing conditions, so automation requires feedback that shows where a revision helps or fails and a record that carries this evidence forward.</p>
-        <p>We introduce <strong>ForenEvolve</strong>, an agentic framework for hypothesis-driven evolution of detector programs. Its search space spans three nested capability tiers: frozen forensic feature views and readouts, training-image transformations, and low-rank backbone adaptation with programmable losses. Before each experiment, a language-model agent records a hypothesis and predicted outcome; the revision is then measured across image sources and processed copies of the same images, with controlled revisions compared against their parents. Persistent experimental lineages link each outcome to its prediction, so later revisions build on accumulated evidence.</p>
-        <p>The discovered detector reaches 94.34% mean balanced accuracy across 12 public benchmarks, exceeding the strongest published detector by 9.12 percentage points; it ranks first on nine, including all four excluded from search, where it reduces mean balanced error by 55% relative to the best published result. With the same backbone and training data, it exceeds standard adaptation by 4.14 points overall and outperforms three transplanted state-of-the-art recipes on every benchmark.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="numbers">
-    <div class="wrap">
-      <div class="stats">
-        <div class="stat">
-          <b>94.34%</b>
-          <span>mean balanced accuracy across 12 public benchmarks</span>
-        </div>
-        <div class="stat">
-          <b>+9.12</b>
-          <span>points over the strongest published detector</span>
-        </div>
-        <div class="stat">
-          <b>9 / 12</b>
-          <span>benchmarks where ForenEvolve ranks first</span>
-        </div>
-        <div class="stat">
-          <b>−55%</b>
-          <span>balanced error on the four search-excluded benchmarks</span>
-        </div>
-        <div class="stat">
-          <b>+4.14</b>
-          <span>points over standard adaptation, same backbone and data</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="method">
-    <div class="wrap sec-grid">
-      <h2 class="sec-label">Method</h2>
-      <div>
-        <div class="prose">
-          <p>ForenEvolve searches over detector programs in three nested capability tiers: <strong>T0</strong> combines frozen forensic feature views and readouts; <strong>T1</strong> rewrites training-image transformations; <strong>T2</strong> adds low-rank backbone adaptation (LoRA) with programmable losses. Only the training-side program changes — views, evaluation rows and thresholds stay fixed, so candidates from all three tiers are scored on the same terms.</p>
-          <p>A language-model agent proposes each revision from the archive of completed experiments. Before training, it writes a <strong>research card</strong> that states the hypothesis, the predicted outcome and a falsification criterion. After measurement, the outcome is archived with the program and its prediction, broken down by image source and processing condition, and compared against a controlled parent. Persistent experimental lineages carry the research question across revisions, so a later edit builds on accumulated evidence rather than a single score.</p>
-        </div>
-
-        <figure class="figure" style="margin-top:1.6rem">
-          <img src="assets/method.png" width="2200" height="977" loading="lazy"
-               alt="Figure 2: each experiment in ForenEvolve is a registered test. (a) The search loop reads an archive, writes a research card and a program, and returns the measured observation. (b) A registered test compares recorded bounds against measured changes of a one-attribute edit.">
-          <figcaption>
-            <b>Each experiment in ForenEvolve is a registered test.</b>
-            (a) The search loop: the agent reads context from the archive and writes a research card and a program, whose measured observation returns to the archive.
-            (b) The registered test R27 → R28: bounds recorded before training are checked against the measured changes (×100) of a one-attribute edit.
-          </figcaption>
-        </figure>
-
-        <h3 class="subhead">A research card, checked after the fact</h3>
-        <figure class="research-card">
-          <div class="rc-head">
-            <span>Research card · R26/s2 vs R24/s2</span>
-            <span>GenImage search</span>
-          </div>
-          <div class="rc-body">
-            <p class="rc-q">Expectation recorded before training: the patch term is neutral or harmful for processing robustness.</p>
-            <div class="table-scroll">
-              <table class="tbl">
-                <thead>
-                  <tr><th scope="col">Quantity</th><th scope="col">Predicted change</th><th scope="col">Measured change</th></tr>
-                </thead>
-                <tbody>
-                  <tr><th scope="row"><i>J</i></th><td class="num">&lt; 0.002</td><td class="num">+0.0018</td></tr>
-                  <tr><th scope="row">Processing mean</th><td class="num">&lt; 0.003</td><td class="num">+0.0116</td></tr>
-                  <tr><th scope="row"><code>d5</code></th><td class="num">&lt; 0.005</td><td class="num">+0.0124</td></tr>
-                  <tr><th scope="row">In-domain development AUROC</th><td class="num">≥ −0.002</td><td class="num">−0.0041</td></tr>
-                </tbody>
-              </table>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Yifei Li<sup>1</sup>,</span>
+              <span class="author-block">Jihang Wu<sup>1</sup>,</span>
+              <span class="author-block">Yanran Zhang<sup>1</sup>,</span>
+              <span class="author-block">Yu Zheng<sup>1,2</sup>,</span>
+              <span class="author-block">Lei Chen<sup>1</sup>,</span>
+              <span class="author-block">Jie Zhou<sup>1</sup>,</span>
+              <span class="author-block">Jiwen Lu<sup>1</sup></span>
             </div>
-            <figcaption>
-              The gain in <i>J</i> falls inside the predicted bound, but the processing gain exceeds the agent’s expectation and in-domain AUROC falls more than anticipated. The condition breakdown changes how a modest objective gain is read.
-            </figcaption>
+            <div class="is-size-5 publication-authors" style="margin-top: 6px;">
+              <span class="author-block"><sup>1</sup>Department of Automation, Tsinghua University</span>
+            </div>
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><sup>2</sup>Beijing Tsinghua Institute for Frontier Interdisciplinary Innovation</span>
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <span class="link-block">
+                  <a href="assets/preprint.pdf" target="_blank"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                    <span>Paper</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://github.com/JoeLeelyf/ForenEvolve" target="_blank"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fab fa-github"></i></span>
+                    <span>Code</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://modelscope.cn/models/joeleelyf/ForenEvolve" target="_blank"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-cube"></i></span>
+                    <span>ModelScope</span>
+                  </a>
+                </span>
+                <span class="link-block">
+                  <a href="https://github.com/JoeLeelyf/ForenEvolve/tree/main/eval" target="_blank"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-chart-bar"></i></span>
+                    <span>Evaluation</span>
+                  </a>
+                </span>
+              </div>
+            </div>
           </div>
-        </figure>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <h3 class="subhead">Evidence in one lineage</h3>
-        <figure class="figure">
-          <img src="assets/evidence.png" width="2200" height="912" loading="lazy"
-               alt="Figure 4: experimental evidence in program revision. (a) J and d5 for stream 1 in rounds 26 to 35. (b) The final program and the experiments its components come from.">
-          <figcaption>
+  <!-- Teaser (paper Fig. 1) -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body" style="align-items: center;">
+        <img src="assets/teaser.png" alt="ForenEvolve overview (paper Figure 1)"
+             style="max-width: 100%; height: auto; display: block; margin: 0 auto;">
+        <h2 class="subtitle has-text-centered figure-caption">
+          <b>ForenEvolve automates detector development.</b>
+          (a–b) Manual versus evidence-guided development.
+          (c) Pooled bACC on 12 public benchmarks (*: below the 50–100 range).
+          (d) Best-so-far objective for five backbones; labels give relative gains over each initial objective.
+        </h2>
+      </div>
+    </div>
+  </section>
+
+  <!-- TL;DR -->
+  <section class="section hero is-centered" style="padding-top: 0.5rem; padding-bottom: 1.5rem;">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <div class="tldr">
+            <span class="tldr-tag">TL;DR</span>
+            Building an AI-generated image detector is a stack of coupled choices: how an image is viewed, what the
+            model trains on, how the backbone adapts, and how features become a score. ForenEvolve makes each
+            layer an editable part of one program and lets a language-model agent search the stack as a series of
+            <b>pre-registered experiments</b>. The detector it finds is <b>2.6× more accurate in error terms</b>
+            than the best published one on 12 benchmarks.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Insights header -->
+  <section class="section hero is-light section-band" id="insights">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full">
+          <h2 class="title is-3">Two Insights</h2>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section hero is-centered">
+    <div class="container is-max-desktop">
+
+      <!-- Insight 1 -->
+      <div class="insight">
+        <div class="insight-num">1</div>
+        <div class="insight-body">
+          <h3 class="insight-title">Detector design is a stack of programmable layers.</h3>
+          <p class="insight-lead">
+            Forensic cues, augmentation, adaptation and readout are not separate tricks. Each is a layer that one
+            detector program declares, and every layer can be edited and tested on its own.
+          </p>
+
+          <div class="layer-stack" role="list" aria-label="The four layers of a detector program">
+            <div class="layer" role="listitem">
+              <div class="layer-head"><span class="layer-name">Forensic views</span><span class="layer-tier">T0</span></div>
+              <div class="layer-what">Which signal reaches the backbone</div>
+              <div class="layer-eg">raw · half-scale · resize224 · high-pass · residual · log-DCT</div>
+            </div>
+            <div class="layer-arrow" aria-hidden="true">→</div>
+            <div class="layer" role="listitem">
+              <div class="layer-head"><span class="layer-name">Training data</span><span class="layer-tier">T1</span></div>
+              <div class="layer-what">What traces the model learns from</div>
+              <div class="layer-eg"><code>train_image_op</code>: JPEG, resampling, blur, synthesis plans</div>
+            </div>
+            <div class="layer-arrow" aria-hidden="true">→</div>
+            <div class="layer" role="listitem">
+              <div class="layer-head"><span class="layer-name">Backbone adaptation</span><span class="layer-tier">T2</span></div>
+              <div class="layer-what">How the representation changes</div>
+              <div class="layer-eg">LoRA config + <code>adapt_loss</code>: BCE, patch geometry, margins</div>
+            </div>
+            <div class="layer-arrow" aria-hidden="true">→</div>
+            <div class="layer" role="listitem">
+              <div class="layer-head"><span class="layer-name">Readout</span><span class="layer-tier">T0</span></div>
+              <div class="layer-what">How features become one score</div>
+              <div class="layer-eg">view fusion · linear / MLP head · score transform · threshold</div>
+            </div>
+          </div>
+
+          <p class="insight-text">
+            The layers are nested by cost: a readout refit reuses frozen features, while a backbone change
+            retrains before refitting. Cheap experiments keep running while costly ones train, and higher layers
+            reuse components found below them. <b>The layers only pay off together:</b> training-image edits barely help while the backbone
+            is frozen, but once it can adapt, the same edits shape what it learns.
+          </p>
+          <div class="insight-chart">
+<div class="chart wide" role="img" aria-label="Gain in search objective ΔJ with 30 proposals, by which layers the search may edit: Frozen views/readouts 0.0199; + training-image edits 0.0202; + backbone adaptation 0.0696">
+<div class="chart-cap">Gain in search objective ΔJ with 30 proposals, by which layers the search may edit</div>
+<div class="bar-row" title="Frozen views/readouts: 0.0199"><span class="bar-label">Frozen views/readouts</span><span class="bar-track"><span class="bar" style="width:24.9%"></span></span><span class="bar-val">0.0199</span></div>
+<div class="bar-row" title="+ training-image edits: 0.0202"><span class="bar-label">+ training-image edits</span><span class="bar-track"><span class="bar" style="width:25.2%"></span></span><span class="bar-val">0.0202</span></div>
+<div class="bar-row ours" title="+ backbone adaptation: 0.0696"><span class="bar-label">+ backbone adaptation</span><span class="bar-track"><span class="bar" style="width:87.0%"></span></span><span class="bar-val">0.0696</span></div>
+</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Insight 2 -->
+      <div class="insight" id="insight-2">
+        <div class="insight-num">2</div>
+        <div class="insight-body">
+          <h3 class="insight-title">A pre-registered agent finds designs that human recipes miss.</h3>
+          <p class="insight-lead">
+            Before each experiment the agent writes down what it expects. Comparing that prediction with the
+            measured outcome, per image source and per processing condition, tells it where to search next.
+          </p>
+
+          <div class="loop" role="list" aria-label="One registered experiment">
+            <div class="loop-step" role="listitem"><b>Predict</b><span>research card: hypothesis, edited layer, expected bounds</span></div>
+            <div class="loop-step" role="listitem"><b>Control</b><span>change one component against a measured parent</span></div>
+            <div class="loop-step" role="listitem"><b>Measure</b><span>per source and per processed copy of the same images</span></div>
+            <div class="loop-step" role="listitem"><b>Carry forward</b><span>lineage keeps the question open while it improves</span></div>
+          </div>
+
+          <p class="insight-text">
+            Under the same 240-experiment budget, this protocol matters most where search never looked: removing it
+            costs <b>3.86 points</b> on the search-excluded benchmarks. What the agent finds is not a known recipe
+            retuned. The final detector combines a resampling schedule from one experimental lineage with a
+            <b>patch-variance-floor loss</b> measured in another. It beats the
+            human-designed recipes of Effort, SAFE and DDA, rebuilt on the same backbone and data, on every
+            benchmark, and it transfers: reused <b>without any search</b>, it lifts three other backbones over
+            standard training.
+          </p>
+          <div class="insight-chart">
+<div class="chart" role="img" aria-label="Overall bACC (%): standard BCE → discovered recipe reused without search: DINOv3-L 85.36 to 89.7; DINOv2-L 80.34 to 84.17; CLIP-L 77.24 to 82.92">
+<div class="chart-cap">Overall bACC (%): standard BCE → discovered recipe reused without search</div>
+<div class="bar-row" title="DINOv3-L: 85.36 → 89.7"><span class="bar-label">DINOv3-L</span><span class="db-track"><span class="db-line" style="left:60.9%;width:25.5%"></span><span class="db-dot before" style="left:60.9%"></span><span class="db-dot after" style="left:86.5%"></span></span><span class="bar-val">+4.34</span></div>
+<div class="bar-row" title="DINOv2-L: 80.34 → 84.17"><span class="bar-label">DINOv2-L</span><span class="db-track"><span class="db-line" style="left:31.4%;width:22.5%"></span><span class="db-dot before" style="left:31.4%"></span><span class="db-dot after" style="left:53.9%"></span></span><span class="bar-val">+3.83</span></div>
+<div class="bar-row" title="CLIP-L: 77.24 → 82.92"><span class="bar-label">CLIP-L</span><span class="db-track"><span class="db-line" style="left:13.2%;width:33.4%"></span><span class="db-dot before" style="left:13.2%"></span><span class="db-dot after" style="left:46.6%"></span></span><span class="bar-val">+5.68</span></div>
+<div class="db-axis"><span></span><span class="db-ticks"><span>75</span><span>92</span></span><span></span></div>
+<div class="db-legend"><span class="db-dot before static"></span>standard BCE<span class="db-dot after static"></span>reused recipe</div>
+</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Abstract -->
+  <section class="section hero is-light section-band">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full">
+          <h2 class="title is-3">Abstract</h2>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section hero is-centered">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <div class="content has-text-justified">
+            <p>
+              Developing an AI-generated image detector involves coupled choices: which forensic cues to extract,
+              how to preserve them under image processing, and how to adapt pretrained features without overfitting
+              to known generators. Because these choices interact, a revision's value becomes clear only after
+              testing across image sources and processing conditions, so automation requires feedback that shows
+              where a revision helps or fails and a record that carries this evidence forward. We introduce
+              <b>ForenEvolve</b>, an agentic framework for hypothesis-driven evolution of detector programs. Its
+              search space spans three nested capability tiers: frozen forensic feature views and readouts,
+              training-image transformations, and low-rank backbone adaptation with programmable losses. Before
+              each experiment, a language-model agent records a hypothesis and predicted outcome; the revision is
+              then measured across image sources and processed copies of the same images, with controlled
+              revisions compared against their parents. Persistent experimental lineages link each outcome to its
+              prediction, so later revisions build on accumulated evidence. The discovered detector reaches
+              <b>94.34%</b> mean balanced accuracy across 12 public benchmarks, exceeding the strongest published
+              detector by <b>9.12</b> percentage points; it ranks first on nine, including all four excluded from
+              search, where it reduces mean balanced error by <b>55%</b> relative to the best published result.
+              With the same backbone and training data, it exceeds standard adaptation by 4.14 points overall and
+              outperforms three transplanted state-of-the-art recipes on every benchmark.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Method -->
+  <section class="section hero is-light section-band">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full">
+          <h2 class="title is-3">How One Experiment Runs</h2>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section hero is-centered">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <img src="assets/method.png" alt="ForenEvolve method (paper Figure 2)"
+               style="max-width: 100%; height: auto; display: block; margin: 0 auto;">
+          <p class="has-text-centered figure-caption">
+            <b>Each experiment in ForenEvolve is a registered test.</b>
+            (a) The search loop: the agent reads context from the archive and writes a research card and a
+            program, whose measured observation returns to the archive.
+            (b) The registered test R27 → R28: bounds recorded before training are checked against the measured
+            changes (×100) of a one-attribute edit.
+          </p>
+          <div class="content has-text-justified" style="margin-top: 1.5rem;">
+            <p>
+              Concurrent proposal streams share one archive of completed experiments. A <b>controlled revision</b>
+              differs from its measured parent in exactly one component, which a source check enforces on the
+              program's syntax tree before it runs; an <b>open exploration</b> may combine components from several
+              measured programs. Evaluation keeps the same images, processing conditions and training-set threshold
+              for every candidate, and the selected detector runs with fixed parameters and no language model at
+              inference.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key findings -->
+  <section class="section hero is-light section-band">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full">
+          <h2 class="title is-3">Key Findings</h2>
+          <p class="subtitle is-6" style="color: #555;">
+            12 public benchmarks, 848,940 images, one threshold fixed on training data. Shorter bars are better.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="findings" style="padding-top: 1.5rem;">
+    <div class="container is-max-desktop">
+      <div class="findings-grid">
+<div class="finding-card">
+  <div class="finding-hook">94.34%</div>
+  <div class="finding-title">Best detector on 12 public benchmarks</div>
+  <div class="chart" role="img" aria-label="Balanced error (%), lower is better · all 12 benchmarks: ForenEvolve 5.66; BCNet 14.78; DDA 15.43; GAPL 15.43; OmniVL-Guard 19.55; FakeVLM 21.38">
+<div class="chart-cap">Balanced error (%), lower is better · all 12 benchmarks</div>
+<div class="bar-row ours" title="ForenEvolve: 5.66"><span class="bar-label">ForenEvolve</span><span class="bar-track"><span class="bar" style="width:22.6%"></span></span><span class="bar-val">5.66</span></div>
+<div class="bar-row" title="BCNet: 14.78"><span class="bar-label">BCNet</span><span class="bar-track"><span class="bar" style="width:59.1%"></span></span><span class="bar-val">14.78</span></div>
+<div class="bar-row" title="DDA: 15.43"><span class="bar-label">DDA</span><span class="bar-track"><span class="bar" style="width:61.7%"></span></span><span class="bar-val"></span></div>
+<div class="bar-row" title="GAPL: 15.43"><span class="bar-label">GAPL</span><span class="bar-track"><span class="bar" style="width:61.7%"></span></span><span class="bar-val"></span></div>
+<div class="bar-row" title="OmniVL-Guard: 19.55"><span class="bar-label">OmniVL-Guard</span><span class="bar-track"><span class="bar" style="width:78.2%"></span></span><span class="bar-val"></span></div>
+<div class="bar-row" title="FakeVLM: 21.38"><span class="bar-label">FakeVLM</span><span class="bar-track"><span class="bar" style="width:85.5%"></span></span><span class="bar-val"></span></div>
+</div>
+  <div class="finding-body"><b>2.6× lower error</b> than the strongest published detector; first on <b>9 of 12</b> benchmarks.</div>
+</div>
+<div class="finding-card">
+  <div class="finding-hook">−55%</div>
+  <div class="finding-title">Largest margin where search never looked</div>
+  <div class="chart" role="img" aria-label="Balanced error (%), lower is better · 4 search-excluded (L2) benchmarks: ForenEvolve 8.05; DDA 17.92; GAPL 19.25; BCNet 23.91">
+<div class="chart-cap">Balanced error (%), lower is better · 4 search-excluded (L2) benchmarks</div>
+<div class="bar-row ours" title="ForenEvolve: 8.05"><span class="bar-label">ForenEvolve</span><span class="bar-track"><span class="bar" style="width:32.2%"></span></span><span class="bar-val">8.05</span></div>
+<div class="bar-row" title="DDA: 17.92"><span class="bar-label">DDA</span><span class="bar-track"><span class="bar" style="width:71.7%"></span></span><span class="bar-val">17.92</span></div>
+<div class="bar-row" title="GAPL: 19.25"><span class="bar-label">GAPL</span><span class="bar-track"><span class="bar" style="width:77.0%"></span></span><span class="bar-val"></span></div>
+<div class="bar-row" title="BCNet: 23.91"><span class="bar-label">BCNet</span><span class="bar-track"><span class="bar" style="width:95.6%"></span></span><span class="bar-val"></span></div>
+</div>
+  <div class="finding-body">First on <b>all four</b> benchmarks that never entered the search.</div>
+</div>
+<div class="finding-card">
+  <div class="finding-hook">+4.14</div>
+  <div class="finding-title">The gain comes from search, not the backbone</div>
+  <div class="chart" role="img" aria-label="Balanced error (%), lower is better · same DINOv3-H+ backbone and 20K OpenFake images: ForenEvolve 5.66; Effort† 8.28; Standard BCE 9.80; SAFE† 10.00; DDA-style† 11.91; Frozen features 15.75">
+<div class="chart-cap">Balanced error (%), lower is better · same DINOv3-H+ backbone and 20K OpenFake images</div>
+<div class="bar-row ours" title="ForenEvolve: 5.66"><span class="bar-label">ForenEvolve</span><span class="bar-track"><span class="bar" style="width:28.3%"></span></span><span class="bar-val">5.66</span></div>
+<div class="bar-row" title="Effort†: 8.28"><span class="bar-label">Effort†</span><span class="bar-track"><span class="bar" style="width:41.4%"></span></span><span class="bar-val"></span></div>
+<div class="bar-row" title="Standard BCE: 9.80"><span class="bar-label">Standard BCE</span><span class="bar-track"><span class="bar" style="width:49.0%"></span></span><span class="bar-val">9.80</span></div>
+<div class="bar-row" title="SAFE†: 10.00"><span class="bar-label">SAFE†</span><span class="bar-track"><span class="bar" style="width:50.0%"></span></span><span class="bar-val"></span></div>
+<div class="bar-row" title="DDA-style†: 11.91"><span class="bar-label">DDA-style†</span><span class="bar-track"><span class="bar" style="width:59.5%"></span></span><span class="bar-val"></span></div>
+<div class="bar-row" title="Frozen features: 15.75"><span class="bar-label">Frozen features</span><span class="bar-track"><span class="bar" style="width:78.8%"></span></span><span class="bar-val"></span></div>
+</div>
+  <div class="finding-body">Beats standard adaptation by 4.14 points and the transplanted human-designed recipes (†) on <b>every benchmark</b>.</div>
+</div>
+<div class="finding-card">
+  <div class="finding-hook">3.86 pts</div>
+  <div class="finding-title">Lost off-distribution without the hypothesis protocol</div>
+  <div class="chart" role="img" aria-label="Balanced error (%), lower is better on L2 · same 240-proposal budget: ForenEvolve 8.05; Aggregate only 9.46; No card 10.21; ShinkaEvolve 11.42; No hypothesis 11.91; OpenEvolve 12.01">
+<div class="chart-cap">Balanced error (%), lower is better on L2 · same 240-proposal budget</div>
+<div class="bar-row ours" title="ForenEvolve: 8.05"><span class="bar-label">ForenEvolve</span><span class="bar-track"><span class="bar" style="width:53.7%"></span></span><span class="bar-val">8.05</span></div>
+<div class="bar-row" title="Aggregate only: 9.46"><span class="bar-label">Aggregate only</span><span class="bar-track"><span class="bar" style="width:63.1%"></span></span><span class="bar-val"></span></div>
+<div class="bar-row" title="No card: 10.21"><span class="bar-label">No card</span><span class="bar-track"><span class="bar" style="width:68.1%"></span></span><span class="bar-val"></span></div>
+<div class="bar-row" title="ShinkaEvolve: 11.42"><span class="bar-label">ShinkaEvolve</span><span class="bar-track"><span class="bar" style="width:76.1%"></span></span><span class="bar-val"></span></div>
+<div class="bar-row" title="No hypothesis: 11.91"><span class="bar-label">No hypothesis</span><span class="bar-track"><span class="bar" style="width:79.4%"></span></span><span class="bar-val">11.91</span></div>
+<div class="bar-row" title="OpenEvolve: 12.01"><span class="bar-label">OpenEvolve</span><span class="bar-track"><span class="bar" style="width:80.1%"></span></span><span class="bar-val">12.01</span></div>
+</div>
+  <div class="finding-body">Every removed component and both generic program-evolution frameworks end with <b>higher error on unseen benchmarks</b>.</div>
+</div>
+<div class="finding-card">
+  <div class="finding-hook">5 / 5</div>
+  <div class="finding-title">Search improves every backbone it is given</div>
+  <div class="chart" role="img" aria-label="Search objective J: initial program → best program: DINOv3-H+ 0.883 to 0.9644; DINOv3-L 0.8636 to 0.941; DINOv2-L 0.7368 to 0.8916; CLIP-L 0.7622 to 0.8767; ResNet-50 0.6987 to 0.8243">
+<div class="chart-cap">Search objective J: initial program → best program</div>
+<div class="bar-row" title="DINOv3-H+: 0.88 → 0.96"><span class="bar-label">DINOv3-H+</span><span class="db-track"><span class="db-line" style="left:66.6%;width:23.3%"></span><span class="db-dot before" style="left:66.6%"></span><span class="db-dot after" style="left:89.8%"></span></span><span class="bar-val">+9.2%</span></div>
+<div class="bar-row" title="DINOv3-L: 0.86 → 0.94"><span class="bar-label">DINOv3-L</span><span class="db-track"><span class="db-line" style="left:61.0%;width:22.1%"></span><span class="db-dot before" style="left:61.0%"></span><span class="db-dot after" style="left:83.1%"></span></span><span class="bar-val">+9.0%</span></div>
+<div class="bar-row" title="DINOv2-L: 0.74 → 0.89"><span class="bar-label">DINOv2-L</span><span class="db-track"><span class="db-line" style="left:24.8%;width:44.2%"></span><span class="db-dot before" style="left:24.8%"></span><span class="db-dot after" style="left:69.0%"></span></span><span class="bar-val">+21.0%</span></div>
+<div class="bar-row" title="CLIP-L: 0.76 → 0.88"><span class="bar-label">CLIP-L</span><span class="db-track"><span class="db-line" style="left:32.1%;width:32.7%"></span><span class="db-dot before" style="left:32.1%"></span><span class="db-dot after" style="left:64.8%"></span></span><span class="bar-val">+15.0%</span></div>
+<div class="bar-row" title="ResNet-50: 0.70 → 0.82"><span class="bar-label">ResNet-50</span><span class="db-track"><span class="db-line" style="left:13.9%;width:35.9%"></span><span class="db-dot before" style="left:13.9%"></span><span class="db-dot after" style="left:49.8%"></span></span><span class="bar-val">+18.0%</span></div>
+<div class="db-axis"><span></span><span class="db-ticks"><span>0.65</span><span>1.00</span></span><span></span></div>
+<div class="db-legend"><span class="db-dot before static"></span>initial<span class="db-dot after static"></span>after search</div>
+</div>
+  <div class="finding-body">Relative gains of <b>+9.0% to +21.0%</b>, from ResNet-50 to DINOv3-H+.</div>
+</div>
+<div class="finding-card">
+  <div class="finding-hook">3 / 3</div>
+  <div class="finding-title">Any capable language model can drive the loop</div>
+  <div class="chart" role="img" aria-label="Balanced error (%), lower is better · all 12 benchmarks, three proposers: Qwen3.8-27B 5.66; DeepSeek-Flash 6.11; GPT-5.6-Terra 7.16; BCNet 14.78">
+<div class="chart-cap">Balanced error (%), lower is better · all 12 benchmarks, three proposers</div>
+<div class="bar-row ours" title="Qwen3.8-27B: 5.66"><span class="bar-label">Qwen3.8-27B</span><span class="bar-track"><span class="bar" style="width:28.3%"></span></span><span class="bar-val">5.66</span></div>
+<div class="bar-row ours" title="DeepSeek-Flash: 6.11"><span class="bar-label">DeepSeek-Flash</span><span class="bar-track"><span class="bar" style="width:30.6%"></span></span><span class="bar-val">6.11</span></div>
+<div class="bar-row ours" title="GPT-5.6-Terra: 7.16"><span class="bar-label">GPT-5.6-Terra</span><span class="bar-track"><span class="bar" style="width:35.8%"></span></span><span class="bar-val">7.16</span></div>
+<div class="bar-row" title="BCNet: 14.78"><span class="bar-label">BCNet</span><span class="bar-track"><span class="bar" style="width:73.9%"></span></span><span class="bar-val">14.78</span></div>
+</div>
+  <div class="finding-body">All three proposers reach <b>below half</b> the error of the best published detector (BCNet), through different recipes.</div>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main results -->
+  <section class="section hero is-light section-band">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full">
+          <h2 class="title is-3">Main Results</h2>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section hero is-centered">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column">
+          <p class="content">
+            Pooled balanced accuracy (bACC, %). <b>L0</b>: anonymous per-benchmark feedback;
+            <b>L1</b>: aggregate-metric feedback only; <b>L2</b>: excluded from search.
+            Means equally weight the four benchmarks in each level, or all 12 overall.
+          </p>
+        </div>
+      </div>
+      <div class="table-container">
+        <table class="table is-bordered is-striped is-hoverable is-fullwidth results-table">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th class="l0">L0</th>
+              <th class="l1">L1</th>
+              <th class="l2">L2</th>
+              <th>All 12</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group-row"><td colspan="5">Dedicated image detectors</td></tr>
+            <tr><td>NPR</td><td>57.73</td><td>54.53</td><td>58.86</td><td>57.04</td></tr>
+            <tr><td>UnivFD</td><td>54.43</td><td>64.93</td><td>55.05</td><td>58.13</td></tr>
+            <tr><td>FatFormer</td><td>55.93</td><td>65.70</td><td>52.14</td><td>57.92</td></tr>
+            <tr><td>AIDE</td><td>63.02</td><td>59.28</td><td>64.83</td><td>62.38</td></tr>
+            <tr><td>DRCT</td><td>62.73</td><td>75.38</td><td>71.22</td><td>69.77</td></tr>
+            <tr><td>DDA</td><td>81.65</td><td>89.98</td><td>82.08</td><td>84.57</td></tr>
+            <tr><td>GAPL</td><td>80.65</td><td>92.30</td><td>80.75</td><td>84.57</td></tr>
+            <tr><td>DGS-Net</td><td>61.88</td><td>75.10</td><td>53.86</td><td>63.61</td></tr>
+            <tr><td>BCNet</td><td>82.98</td><td>96.60</td><td>76.09</td><td>85.22</td></tr>
+            <tr class="group-row"><td colspan="5">Vision-language detectors</td></tr>
+            <tr><td>OmniVL-Guard-2B</td><td>81.43</td><td>86.61</td><td>73.32</td><td>80.45</td></tr>
+            <tr><td>UniGenDet</td><td>71.39</td><td>84.63</td><td>73.44</td><td>76.49</td></tr>
+            <tr><td>FakeVLM</td><td>77.52</td><td>80.47</td><td>77.88</td><td>78.62</td></tr>
+            <tr class="group-row"><td colspan="5">Same backbone and training data (DINOv3-H+, OpenFake 20K)</td></tr>
+            <tr><td>Frozen-feature reference</td><td>82.17</td><td>90.79</td><td>79.79</td><td>84.25</td></tr>
+            <tr><td>Standard BCE adaptation</td><td>87.16</td><td>95.99</td><td>87.44</td><td>90.20</td></tr>
+            <tr><td>SAFE<sup>†</sup></td><td>86.92</td><td>95.00</td><td>88.08</td><td>90.00</td></tr>
+            <tr><td>Effort<sup>†</sup></td><td>90.29</td><td>95.73</td><td>89.13</td><td>91.72</td></tr>
+            <tr><td>DDA-style data<sup>†</sup></td><td>84.02</td><td>93.32</td><td>86.92</td><td>88.09</td></tr>
+            <tr class="ours"><td>ForenEvolve</td><td>93.05</td><td>98.03</td><td>91.95</td><td>94.34</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">
+        <sup>†</sup>Core recipe transplanted onto the same backbone and training data.
+        Per-benchmark scores are in the paper (Table 1) and in
+        <a href="https://github.com/JoeLeelyf/ForenEvolve/tree/main/eval/results" target="_blank">eval/results</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Generality -->
+  <section class="section hero is-light section-band">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full">
+          <h2 class="title is-3">Search across Backbones, Proposers and Data</h2>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section hero is-centered">
+    <div class="container is-max-desktop">
+      <div class="table-container">
+        <table class="table is-bordered is-striped is-hoverable is-fullwidth results-table">
+          <thead>
+            <tr>
+              <th>Setting</th>
+              <th>J<sub>0</sub></th>
+              <th>J<sub>best</sub></th>
+              <th>Gain ΔJ</th>
+              <th class="l0">L0</th>
+              <th class="l1">L1</th>
+              <th class="l2">L2</th>
+              <th>All</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group-row"><td colspan="8">Backbone</td></tr>
+            <tr class="ours"><td>DINOv3-H+ (main)</td><td>0.8830</td><td>0.9644</td><td>+9.22%</td><td>93.05</td><td>98.03</td><td>91.95</td><td>94.34</td></tr>
+            <tr><td>DINOv3-L</td><td>0.8636</td><td>0.9410</td><td>+8.96%</td><td>89.87</td><td>94.48</td><td>86.49</td><td>90.28</td></tr>
+            <tr><td>DINOv2-L</td><td>0.7368</td><td>0.8916</td><td>+21.01%</td><td>82.20</td><td>83.68</td><td>82.37</td><td>82.75</td></tr>
+            <tr><td>CLIP-L</td><td>0.7622</td><td>0.8767</td><td>+15.02%</td><td>82.57</td><td>83.73</td><td>77.04</td><td>81.11</td></tr>
+            <tr><td>ResNet-50</td><td>0.6987</td><td>0.8243</td><td>+17.98%</td><td>76.02</td><td>72.95</td><td>71.68</td><td>73.55</td></tr>
+            <tr class="group-row"><td colspan="8">Language-model proposer</td></tr>
+            <tr class="ours"><td>Qwen3.8-27B (main)</td><td>0.8830</td><td>0.9644</td><td>+9.22%</td><td>93.05</td><td>98.03</td><td>91.95</td><td>94.34</td></tr>
+            <tr><td>DeepSeek-Flash</td><td>0.8830</td><td>0.9581</td><td>+8.51%</td><td>92.02</td><td>97.61</td><td>92.03</td><td>93.89</td></tr>
+            <tr><td>GPT-5.6-Terra</td><td>0.8830</td><td>0.9548</td><td>+8.13%</td><td>91.47</td><td>97.53</td><td>89.51</td><td>92.84</td></tr>
+            <tr class="group-row"><td colspan="8">Training data</td></tr>
+            <tr class="ours"><td>OpenFake (main)</td><td>0.8830</td><td>0.9644</td><td>+9.22%</td><td>93.05</td><td>98.03</td><td>91.95</td><td>94.34</td></tr>
+            <tr><td>GenImage</td><td>0.7933</td><td>0.8919</td><td>+12.43%</td><td>89.75</td><td>98.36</td><td>89.68</td><td>92.60</td></tr>
+            <tr><td>Community Forensics</td><td>0.7509</td><td>0.9026</td><td>+20.20%</td><td>86.31</td><td>95.92</td><td>87.66</td><td>89.97</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">
+        J is the search objective on development data; gains are relative to each initial program.
+        bACC columns are means over the benchmarks of each level. With GenImage or Community Forensics as training
+        data, the matching benchmark is in-distribution.
+      </p>
+    </div>
+  </section>
+
+  <!-- Evidence -->
+  <section class="section hero is-light section-band">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-full">
+          <h2 class="title is-3">How the Final Detector Was Found</h2>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section hero is-centered">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <img src="assets/evidence.png" alt="Experimental evidence in program revision (paper Figure 4)"
+               style="max-width: 100%; height: auto; display: block; margin: 0 auto;">
+          <p class="has-text-centered figure-caption">
             <b>Experimental evidence in program revision.</b>
-            (a) <i>J</i> and <code>d5</code> for stream 1 in rounds 26–35; filled markers are controlled revisions and hollow markers exploratory ones. The JPEG trials (shaded) raise <code>d5</code> but lower <i>J</i>; at R35 the agent retrieves the R28 program and adds the variance floor from R34/s2.
-            (b) The final program and the experiments its components come from.
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
+            (a) J and d5 for stream 1 in rounds 26–35; filled markers are controlled revisions and hollow markers
+            exploratory ones. The JPEG trials (shaded) raise d5 but lower J; at R35 the agent retrieves the R28
+            program and adds the variance floor from R34/s2. (b) The final program and the experiments its
+            components come from.
+          </p>
 
-  <section class="section" id="results">
-    <div class="wrap sec-grid">
-      <h2 class="sec-label">Results</h2>
-      <div>
-        <div class="prose">
-          <p>Pooled balanced accuracy (%) of the discovered detector at one threshold selected on training data and fixed for all benchmarks. Means equally weight the four benchmarks in each level.</p>
-        </div>
-        <div class="table-scroll" style="max-width:560px;margin-top:1.2rem">
-          <table class="tbl">
-            <caption class="sr-only" style="position:absolute;left:-999px">Per-benchmark balanced accuracy of ForenEvolve across 12 public benchmarks, grouped by feedback level.</caption>
-            <thead>
-              <tr><th scope="col">Benchmark</th><th scope="col">bACC (%)</th></tr>
-            </thead>
-            <tbody>
-              <tr class="group"><th colspan="2" scope="rowgroup"><span>L0</span> Anonymous per-benchmark feedback</th></tr>
-              <tr><th scope="row">AIGI-Now</th><td class="num">94.73</td></tr>
-              <tr><th scope="row">Chameleon</th><td class="num">94.87</td></tr>
-              <tr><th scope="row">SynthWildX</th><td class="num">94.37</td></tr>
-              <tr><th scope="row">AIGIBench</th><td class="num">88.21</td></tr>
-              <tr class="mean"><th scope="row">Mean · L0</th><td class="num">93.05</td></tr>
-
-              <tr class="group"><th colspan="2" scope="rowgroup"><span>L1</span> Aggregate-metric feedback only</th></tr>
-              <tr><th scope="row">GenImage</th><td class="num">97.57</td></tr>
-              <tr><th scope="row">Synthbuster</th><td class="num">99.72</td></tr>
-              <tr><th scope="row">AIGCDetectionBenchmark</th><td class="num">96.42</td></tr>
-              <tr><th scope="row">WildRF</th><td class="num">98.40</td></tr>
-              <tr class="mean"><th scope="row">Mean · L1</th><td class="num">98.03</td></tr>
-
-              <tr class="group"><th colspan="2" scope="rowgroup"><span>L2</span> Search-excluded</th></tr>
-              <tr><th scope="row">CommunityForensics</th><td class="num">97.09</td></tr>
-              <tr><th scope="row">DRCT-2M</th><td class="num">99.26</td></tr>
-              <tr><th scope="row">RealChain</th><td class="num">84.91</td></tr>
-              <tr><th scope="row">DailyBench-Fake</th><td class="num">86.52</td></tr>
-              <tr class="mean"><th scope="row">Mean · L2</th><td class="num">91.95</td></tr>
-
-              <tr class="total"><th scope="row">Overall mean</th><td class="num">94.34</td></tr>
-            </tbody>
-          </table>
+          <div class="content has-text-justified" style="margin-top: 1.5rem;">
+            <p>
+              <b>A research card, checked after the fact.</b> In the GenImage search, R26/s2 revisits patch geometry
+              relative to R24/s2. The agent expects the patch term to be neutral or harmful for processing
+              robustness. The gain in J falls inside the predicted bound, but the processing gain exceeds the
+              prediction and in-domain AUROC falls more than anticipated, so the next card proposes a lower
+              patch-loss weight.
+            </p>
+          </div>
+          <div class="table-container">
+            <table class="table is-bordered is-striped is-fullwidth results-table">
+              <thead>
+                <tr><th>Quantity</th><th>Predicted change</th><th>Measured change</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>J</td><td>&lt; 0.002</td><td>+0.0018</td></tr>
+                <tr><td>Processing mean</td><td>&lt; 0.003</td><td>+0.0116</td></tr>
+                <tr><td>d5</td><td>&lt; 0.005</td><td>+0.0124</td></tr>
+                <tr><td>In-domain development AUROC</td><td>≥ −0.002</td><td>−0.0041</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="release">
-    <div class="wrap sec-grid">
-      <h2 class="sec-label">Release</h2>
-      <div>
-        <ul class="assets">
-          <li>
-            <code class="asset-path">method/</code>
-            <p>Search harness and language-model proposer: detector-program interface, tier execution (T0/T1/T2), research cards, lineage archive, and the program discovered in the main run.</p>
-            <a class="asset-link" href="https://github.com/JoeLeelyf/ForenEvolve/tree/main/method">Browse →</a>
-          </li>
-          <li>
-            <code class="asset-path">model/</code>
-            <p>Discovered detector weights: rank-8 LoRA adapter on DINOv3-ViT-H+/16, linear readout (<code>head.json</code>), self-contained inference script, and checksums.</p>
-            <a class="asset-link" href="https://github.com/JoeLeelyf/ForenEvolve/tree/main/model">Browse →</a>
-          </li>
-          <li>
-            <code class="asset-path">eval/</code>
-            <p>Evaluation protocol and released-model evaluator: benchmark manifests, fixed-threshold scoring, per-benchmark results, and the same-backbone recipe comparison.</p>
-            <a class="asset-link" href="https://github.com/JoeLeelyf/ForenEvolve/tree/main/eval">Browse →</a>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="citation">
-    <div class="wrap sec-grid">
-      <h2 class="sec-label">Citation</h2>
-      <div class="bib">
-        <pre id="bibtex">@inproceedings{li2027forenevolve,
-  title     = {ForenEvolve: Hypothesis-Driven Program Evolution
-               for AI-Generated Image Detection},
-  author    = {Li, Yifei and Wu, Jihang and Zhang, Yanran and
-               Zheng, Yu and Chen, Lei and Zhou, Jie and Lu, Jiwen},
+  <!-- BibTeX -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title">BibTeX</h2>
+      <pre><code>@inproceedings{li2027forenevolve,
+  title     = {ForenEvolve: Hypothesis-Driven Program Evolution for AI-Generated Image Detection},
+  author    = {Li, Yifei and Wu, Jihang and Zhang, Yanran and Zheng, Yu and Chen, Lei and Zhou, Jie and Lu, Jiwen},
   booktitle = {International Conference on Learning Representations (ICLR)},
   year      = {2027}
-}</pre>
-        <button class="copy" type="button" data-target="bibtex">Copy</button>
-      </div>
+}</code></pre>
     </div>
   </section>
 
-</main>
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content has-text-centered">
+            <p>
+              This page is built on the <a href="https://nerfies.github.io/" target="_blank">Nerfies</a> project page
+              template, following the layout of
+              <a href="https://internlm.github.io/OVO-S-Bench/" target="_blank">OVO-S-Bench</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
 
-<footer class="foot">
-  <div class="wrap foot-inner">
-    <p>ForenEvolve · Department of Automation, Tsinghua University</p>
-    <p><a href="#top">Back to top</a></p>
-  </div>
-</footer>
-
-<script>
-  document.querySelectorAll('.copy').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var text = document.getElementById(btn.dataset.target).textContent;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          btn.textContent = 'Copied';
-          setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
-        });
-      }
-    });
-  });
-</script>
 </body>
 </html>

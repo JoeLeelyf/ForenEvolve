@@ -1,0 +1,433 @@
+/* ForenEvolve project page, OVO-S-Bench / Nerfies (Bulma) layout. */
+
+body {
+  font-family: 'Noto Sans', sans-serif;
+}
+
+.publication-title,
+.publication-subtitle,
+.publication-authors,
+.teaser {
+  font-family: 'Google Sans', sans-serif;
+}
+
+.publication-venue {
+  font-size: 25px;
+  color: darkred;
+  font-weight: bold;
+  font-style: italic;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.publication-authors a {
+  color: hsl(204, 86%, 53%) !important;
+}
+
+.author-block {
+  display: inline-block;
+}
+
+.link-block a {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.teaser .hero-body {
+  padding-top: 0;
+  padding-bottom: 3rem;
+}
+
+.figure-caption {
+  margin-top: 12px;
+  font-size: 0.95rem;
+  color: #555;
+}
+
+/* Section headers on a grey band */
+.section-band {
+  padding: 2.4rem 1.5rem;
+}
+
+/* Key-findings cards */
+.findings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin-top: 1rem;
+}
+@media (max-width: 768px) {
+  .findings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.finding-card {
+  background: #ffffff;
+  border: 1px solid #e6ebf0;
+  border-left: 5px solid #1c6b62;
+  border-radius: 8px;
+  padding: 1.4rem 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.finding-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+.finding-card .finding-hook {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1c6b62;
+  line-height: 1.1;
+  margin-bottom: 0.35rem;
+}
+.finding-card .finding-title {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 0.55rem;
+}
+.finding-card .finding-body {
+  font-size: 0.94rem;
+  color: #444;
+  line-height: 1.55;
+  text-align: left;
+}
+
+/* Result tables */
+.results-table {
+  font-size: 0.88em;
+}
+.results-table th,
+.results-table td {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+.results-table th:first-child,
+.results-table td:first-child {
+  text-align: left !important;
+}
+.results-table tr.group-row td {
+  font-style: italic;
+  color: #555;
+  background: #f5f7f8;
+}
+.results-table tr.ours td {
+  background: #e4f0ed;
+  font-weight: 700;
+}
+.results-table th.l0 { background: #e9eff4; }
+.results-table th.l1 { background: #e8f0ec; }
+.results-table th.l2 { background: #f4ede3; }
+
+.table-note {
+  font-size: 0.88rem;
+  color: #555;
+  margin-top: 0.5rem;
+}
+
+pre {
+  white-space: pre-wrap;
+}
+
+/* Bulma .hero is a flex column; keep header bands and the title block full-width */
+.hero.section-band > .container,
+.hero > .hero-body > .container {
+  width: 100%;
+}
+.publication-title {
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .publication-title { white-space: normal; }
+}
+
+/* Wide tables scroll inside their box instead of widening the page */
+.table-container {
+  overflow-x: auto;
+  max-width: 100%;
+}
+/* Containers inside a flex .hero must not grow past the viewport on phones;
+   only cap them below the desktop breakpoint so the teaser keeps its width. */
+@media (max-width: 1023px) {
+  .hero > .container,
+  .section > .container {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+@media (max-width: 768px) {
+  .results-table { font-size: 0.78em; }
+  .results-table th, .results-table td { padding: 0.35em 0.45em; white-space: nowrap; }
+}
+
+/* ---------- TL;DR ---------- */
+.tldr {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #333;
+  background: #f4f8f7;
+  border-left: 4px solid #1c6b62;
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+}
+.tldr-tag {
+  font-family: 'Google Sans', sans-serif;
+  font-weight: 700;
+  color: #1c6b62;
+  margin-right: 0.4rem;
+}
+
+/* ---------- Insights ---------- */
+.insight {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+.insight:last-child { margin-bottom: 0; }
+.insight-num {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  background: #1c6b62;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.insight-title {
+  font-family: 'Google Sans', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  line-height: 1.25;
+  margin-bottom: 0.5rem;
+}
+.insight-lead {
+  font-size: 1.05rem;
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 1.1rem;
+}
+.insight-text {
+  font-size: 0.98rem;
+  color: #444;
+  line-height: 1.65;
+  margin: 1.1rem 0 1rem;
+}
+.insight-chart {
+  max-width: 560px;
+  background: #fafbfb;
+  border: 1px solid #e6ebf0;
+  border-radius: 8px;
+  padding: 0.9rem 1rem 0.8rem;
+}
+
+/* Layer stack: four programmable layers of one detector */
+.layer-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0.4rem;
+}
+.layer {
+  background: #fff;
+  border: 1px solid #d5e2df;
+  border-top: 4px solid #1c6b62;
+  border-radius: 6px;
+  padding: 0.65rem 0.7rem;
+}
+.layer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.3rem;
+  margin-bottom: 0.25rem;
+}
+.layer-name {
+  font-family: 'Google Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: #1a1a1a;
+}
+.layer-tier {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #1c6b62;
+  background: #e4f0ed;
+  border-radius: 4px;
+  padding: 0 0.35rem;
+}
+.layer-what {
+  font-size: 0.86rem;
+  color: #333;
+  margin-bottom: 0.3rem;
+}
+.layer-eg {
+  font-size: 0.78rem;
+  color: #6b7280;
+  line-height: 1.45;
+}
+.layer-eg code {
+  font-size: 0.95em;
+  padding: 0 0.2em;
+  color: #1c6b62;
+  background: #f1f5f4;
+}
+.layer-arrow {
+  align-self: center;
+  color: #9aa4ae;
+  font-size: 1.1rem;
+}
+@media (max-width: 900px) {
+  .layer-stack { grid-template-columns: minmax(0, 1fr); }
+  .layer-arrow { justify-self: center; transform: rotate(90deg); line-height: 1; }
+}
+
+/* Registered-experiment loop */
+.loop {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  counter-reset: step;
+}
+.loop-step {
+  counter-increment: step;
+  background: #fff;
+  border: 1px solid #e6ebf0;
+  border-radius: 6px;
+  padding: 0.6rem 0.7rem;
+  font-size: 0.84rem;
+  color: #6b7280;
+  line-height: 1.45;
+}
+.loop-step b {
+  display: block;
+  font-family: 'Google Sans', sans-serif;
+  font-size: 0.98rem;
+  color: #1a1a1a;
+  margin-bottom: 0.15rem;
+}
+.loop-step b::before {
+  content: counter(step) ". ";
+  color: #1c6b62;
+}
+@media (max-width: 768px) {
+  .loop { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .insight { grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+  .loop { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Compact charts (bars + dumbbells) ----------
+   One highlight hue (ForenEvolve) + grey context; values in text ink. */
+.chart { margin-top: 0.3rem; }
+.chart-cap {
+  font-size: 0.8rem;
+  color: #6b7280;
+  margin-bottom: 0.45rem;
+}
+.bar-row {
+  display: grid;
+  grid-template-columns: 7.6rem minmax(0, 1fr) 3rem;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 22px;
+  margin-bottom: 2px;
+  font-size: 0.82rem;
+  color: #4a4a4a;
+}
+.bar-label {
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bar-row.ours .bar-label,
+.bar-row.ours .bar-val {
+  font-weight: 700;
+  color: #1a1a1a;
+}
+.bar-track {
+  position: relative;
+  height: 12px;
+}
+.bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: #c3cad1;
+  border-radius: 0 4px 4px 0;
+}
+.bar-row.ours .bar { background: #0b8a7a; }
+.bar-row:hover .bar { filter: brightness(0.92); }
+.bar-val {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* Dumbbells: before (grey) -> after (highlight) */
+.db-track {
+  position: relative;
+  height: 16px;
+  border-bottom: 1px solid #eef1f3;
+}
+.db-line {
+  position: absolute;
+  top: 7px;
+  height: 2px;
+  background: #9fd3cb;
+}
+.db-dot {
+  position: absolute;
+  top: 3px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-sizing: content-box;
+  margin-top: -2px;
+}
+.db-dot.before { background: #9aa4ae; }
+.db-dot.after  { background: #0b8a7a; }
+.db-dot.static {
+  position: static;
+  display: inline-block;
+  margin: 0 0.3rem 0 0.8rem;
+  vertical-align: -1px;
+  border: 0;
+}
+.db-dot.static:first-child { margin-left: 0; }
+.db-axis {
+  display: grid;
+  grid-template-columns: 7.6rem minmax(0, 1fr) 3rem;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  color: #6b7280;
+}
+.db-ticks {
+  display: flex;
+  justify-content: space-between;
+}
+.db-legend {
+  font-size: 0.78rem;
+  color: #4a4a4a;
+  margin-top: 0.35rem;
+}
+.finding-card .chart-cap + .bar-row { margin-top: 0; }
+.finding-card .finding-body { margin-top: 0.7rem; font-size: 0.9rem; }
+@media (max-width: 480px) {
+  .bar-row, .db-axis { grid-template-columns: 6.6rem minmax(0, 1fr) 2.6rem; gap: 0.35rem; }
+  .bar-row { font-size: 0.78rem; }
+}
+.chart.wide .bar-row, .chart.wide + .db-axis { grid-template-columns: 10.5rem minmax(0, 1fr) 3.4rem; }
+@media (max-width: 480px) {
+  .chart.wide .bar-row { grid-template-columns: 8.6rem minmax(0, 1fr) 3rem; }
+}

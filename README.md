@@ -19,9 +19,10 @@
 </p>
 
 <p align="center">
-  Yifei Li<sup>1</sup>, Jihang Wu<sup>1</sup>, Yanran Zhang<sup>1</sup>, Yu Zheng<sup>1,2</sup>, Lei Chen<sup>1</sup>, Jie Zhou<sup>1</sup>, Jiwen Lu<sup>1</sup><br>
+  Yifei Li<sup>1</sup>, Jihang Wu<sup>1</sup>, Yanran Zhang<sup>1</sup>, Yu Zheng<sup>1,2</sup>, Lei Chen<sup>1</sup>, Jie Zhou<sup>1</sup>, Jiwen Lu<sup>1&dagger;</sup><br>
   <sup>1</sup>Department of Automation, Tsinghua University<br>
   <sup>2</sup>Beijing Tsinghua Institute for Frontier Interdisciplinary Innovation<br>
+  <sup>&dagger;</sup>Corresponding author<br>
   <b>Accepted at ICLR 2027</b>
 </p>
 
